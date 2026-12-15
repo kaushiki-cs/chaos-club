@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#302735"><meta name="description" content="Chaos Club — a cinematic sakura street party game."><title>Chaos Club · Pretty scenery. Messy answers.</title><style>:root{color-scheme:dark;--cream:#fff1dc;--rose:#f3a9bf;--ink:#27232c;--line:rgba(255,239,225,.24);--mono:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;--body:system-ui,-apple-system,'Segoe UI',sans-serif}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#38434e;color:var(--cream);font-family:var(--body)}body{min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff1dc;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}.world{position:fixed;inset:0;z-index:0;pointer-events:none}.world canvas{width:100%;height:100%;display:block}.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,26,36,.86) 0%,rgba(34,26,36,.70) 24%,rgba(34,26,36,.22) 53%,transparent 77%),linear-gradient(0deg,rgba(32,26,36,.72),transparent 24%,transparent 83%,rgba(32,26,36,.52));transition:background .5s}.grain{position:absolute;inset:0;opacity:.06;background:repeating-linear-gradient(0deg,#130e19 0 1px,transparent 1px 4px)}.fallback{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,#f4b8c8,#9b9fbd 48%,#46455e);display:grid;place-content:center;text-align:center;color:#483244}.fallback span{font-size:100px}.fallback p{font:700 13px var(--mono);letter-spacing:.2em}.top,.bottom,main{position:relative;z-index:1}.top{padding:28px clamp(20px,4vw,64px);display:flex;justify-content:space-between;align-items:center;gap:16px}.wordmark{border:0;background:none;color:var(--cream);display:flex;align-items:center;gap:10px;font:900 17px var(--mono);letter-spacing:-.05em;text-align:left;padding:0}.wordmark small{display:block;font:600 9px var(--mono);letter-spacing:.25em;color:#f5c8d4;margin-top:3px}.mark{display:grid;place-items:center;width:39px;height:39px;border:1px solid #f3a9bf;background:#402d3b;color:var(--rose);font-size:28px;box-shadow:3px 3px 0 #271f2a}.pink{color:var(--rose)}.top-right,.scene-controls{display:flex;align-items:center;gap:9px}.status{font:700 10px var(--mono);letter-spacing:.12em;display:flex;gap:7px;align-items:center;margin-right:8px;text-shadow:0 1px 4px #1e1725}.status i{background:#a7e3aa;width:7px;height:7px;box-shadow:0 0 7px #a7e3aa}.icon-button,.scene-controls button{background:#302733c7;border:1px solid #f8e2de55;color:var(--cream);height:37px;min-width:37px;padding:0 10px;font:700 12px var(--mono);box-shadow:2px 2px 0 #211b2490}.icon-button:hover,.scene-controls button:hover{background:#5d3f50}.bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px clamp(20px,4vw,64px);margin-top:auto}.location{display:flex;align-items:center;gap:12px}.cross{color:var(--rose);font-size:25px}.location small,.location strong{display:block;font:700 10px var(--mono);letter-spacing:.13em}.location small{color:#ead6d3;font-size:9px;margin-bottom:5px}.location strong span{font-weight:400;color:var(--rose);font-size:11px;margin-left:5px}.build{font:700 10px var(--mono);letter-spacing:.1em;color:#f8e7e3;text-shadow:0 1px 4px #201a23}main{flex:1;display:flex;align-items:center;padding:20px clamp(20px,7.1vw,110px) 35px;min-width:0;outline:0}.hero{width:min(490px,100%);animation:arrive .65s both}.eyebrow{font:700 11px var(--mono);letter-spacing:.19em;color:#f9c9d7;display:flex;align-items:center;gap:10px;margin:0 0 16px}.eyebrow:before{content:'';width:22px;height:1px;background:var(--rose)}h1{font-family:var(--mono);font-size:clamp(60px,8.1vw,114px);font-weight:1000;line-height:.80;letter-spacing:-.12em;margin:0 0 22px;text-shadow:5px 5px 0 #6c3a4f,8px 8px 0 #291e2e;transform:scaleX(.98);transform-origin:left}.hero h1 span{display:block;color:var(--rose)}.tagline{font-size:clamp(19px,2.1vw,25px);font-weight:750;margin:0 0 9px;letter-spacing:-.04em}.description{color:#f5e2df;font-size:14px;line-height:1.55;margin:0 0 25px;max-width:360px}.actions{display:grid;gap:10px;width:min(330px,100%)}.game-button{position:relative;min-height:54px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid #e8c4bf85;background:#382b3be8;color:var(--cream);padding:10px 15px;font:800 14px var(--mono);letter-spacing:.055em;box-shadow:4px 4px 0 #241b2b;transition:transform .12s,background .12s}.game-button:hover:not(:disabled){transform:translate(-2px,-2px);background:#614050}.game-button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 #241b2b}.game-button.primary{background:#f3a9bf;color:#3a2939;border-color:#ffe2e1;box-shadow:4px 4px 0 #8b536c,inset 0 -4px #db8da7}.game-button.primary:hover{background:#ffd0dc}.game-button small{display:block;font-size:9px;font-weight:600;letter-spacing:.06em;opacity:.83;margin-top:4px}.arrow{font-size:19px;line-height:1}.minor-link{margin-top:17px;background:none;border:0;padding:4px 0;color:#f6dfdd;font:700 11px var(--mono);letter-spacing:.08em;text-decoration:underline;text-underline-offset:4px}.side-caption{position:absolute;right:6%;bottom:14%;font:700 11px var(--mono);letter-spacing:.12em;color:#fff4e5;text-shadow:1px 2px 5px #30242e;text-align:right;pointer-events:none}.side-caption span{font-size:24px;display:block;color:#ffd1dd}.panel{width:min(560px,100%);background:#302737ed;border:1px solid #f3a9bf70;padding:clamp(19px,3vw,29px);box-shadow:6px 6px 0 #221b28aa;animation:arrive .3s both;position:relative}.panel:before,.dialog:before{content:'';position:absolute;top:0;left:0;width:34px;height:4px;background:var(--rose)}.panel h2,.dialog h2{font:900 clamp(24px,4vw,33px) var(--mono);letter-spacing:-.065em;margin:0 0 8px}.panel p,.dialog p{font-size:13px;line-height:1.6;color:#ead9da;margin:0 0 15px}.panel .eyebrow{font-size:10px;margin-bottom:13px}.back{border:0;background:none;color:#f8c5d4;font:700 11px var(--mono);padding:0;margin-bottom:16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:15px 0}.field{display:flex;flex-direction:column;gap:6px;font:700 10px var(--mono);letter-spacing:.08em;min-width:0}.field.full{grid-column:1/-1}.field input,.field select{min-width:0;width:100%;color:var(--cream);background:#201c29;border:1px solid #a7829477;min-height:41px;padding:9px;font:400 13px var(--body);border-radius:0}.players{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:190px;overflow:auto;padding:3px}.players input{padding:8px;min-height:36px}.count-row{display:flex;align-items:center;gap:8px}.count-row button,.small-button{background:#4c3548;color:#ffe9df;border:1px solid #f3a9bf66;min-width:38px;min-height:35px;font:700 13px var(--mono)}.count-row span{min-width:45px;text-align:center;font:800 17px var(--mono)}.hint{font-size:11px!important;color:#e6b8c8!important}.error{color:#ffd0c2!important;min-height:18px;margin:0 0 8px!important}.panel-actions{display:flex;flex-wrap:wrap;gap:10px}.panel-actions .game-button{flex:1;min-width:118px}.game-panel{max-width:570px}.progress{height:4px;background:#513c50;margin:6px 0 18px}.progress i{display:block;height:100%;background:var(--rose);transition:width .2s}.fortune{background:#fff1dc;color:#422e40;padding:22px 19px;border:1px solid #e7b1ba;box-shadow:4px 4px 0 #81576b;position:relative;margin:16px 0;animation:unfold .4s ease-out both}.fortune:before,.fortune:after{content:'';position:absolute;width:13px;height:13px;border:1px solid #ad7284}.fortune:before{top:6px;left:6px;border-right:0;border-bottom:0}.fortune:after{bottom:6px;right:6px;border-left:0;border-top:0}.fortune .category{color:#8c4d67;font:800 10px var(--mono);letter-spacing:.12em;margin-bottom:11px}.fortune p{color:#422e40;font-size:clamp(19px,3.3vw,25px);font-weight:750;line-height:1.32;margin:0}.turn-line{display:flex;align-items:center;justify-content:space-between;gap:10px}.turn-line strong{color:var(--rose);font:900 17px var(--mono);overflow-wrap:anywhere}.turn-line small{font:700 11px var(--mono)}.reacts{display:flex;gap:7px;align-items:center;margin-top:14px;flex-wrap:wrap}.reacts button{min-width:35px;min-height:35px;font-size:16px}.reactions-count{font:700 11px var(--mono);color:#f6bdcf}.roster{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.chip{display:flex;align-items:center;gap:5px;background:#473646;border:1px solid #ad829177;padding:6px 8px;font-size:12px;overflow-wrap:anywhere}.chip.selected{color:#38263a;background:var(--rose);border-color:#fff0dd}.avatar{display:inline-grid;place-items:center;width:20px;height:20px;background:#e7b4c7;color:#412f40;font:900 12px var(--mono)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.stat{padding:12px;border:1px solid #f3a9bf45;background:#221d2b}.stat strong{font:900 26px var(--mono);color:var(--rose);display:block}.stat span{font:700 10px var(--mono);letter-spacing:.06em}.dialog{background:#302737;color:var(--cream);border:1px solid #f3a9bf88;padding:26px;width:min(435px,calc(100% - 32px));max-height:calc(100dvh - 32px);box-shadow:5px 5px 0 #201923;overflow:auto}.dialog::backdrop{background:#201925aa}.dialog .close{float:right;background:none;color:var(--cream);border:1px solid #e0b1bf55;width:32px;height:32px}.setting{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:14px 0;font-size:13px}.setting select{background:#201c29;color:var(--cream);border:1px solid #ba91a3;padding:8px}.setting input{width:19px;height:19px;accent-color:var(--rose)}.toast{position:fixed;z-index:5;right:20px;bottom:85px;max-width:min(350px,calc(100% - 40px));padding:12px 15px;background:#352838;border:1px solid var(--rose);color:#fff1dc;font:700 12px var(--mono);box-shadow:4px 4px 0 #241e2a;opacity:0;transform:translateY(8px);transition:.18s;pointer-events:none}.toast.visible{opacity:1;transform:none}.intro{position:fixed;inset:0;z-index:7;display:grid;place-content:center;background:#211b29;text-align:center;animation:intro 1.3s ease both;pointer-events:none}.intro span{color:var(--rose);font-size:52px}.intro p{font:800 12px var(--mono);letter-spacing:.2em}.intro button{pointer-events:auto;margin:auto;color:var(--cream);background:none;border:1px solid #f3a9bf66;padding:8px 18px;font:700 11px var(--mono)}@keyframes intro{0%,35%{opacity:1}100%{opacity:0}}@keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}@keyframes unfold{from{opacity:0;transform:scaleY(.18) rotate(-1deg)}to{opacity:1;transform:none}}body.reduced *,body.reduced *:before,body.reduced *:after{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}@media(max-width:700px){.top{padding:18px 18px 12px}.top-right{gap:5px}.status{display:none}.wordmark{font-size:14px}.mark{width:33px;height:33px;font-size:23px}.bottom{padding:13px 18px 20px}.build,.side-caption{display:none}.scene-controls{gap:5px}.scene-controls button{font-size:10px;padding:0 7px}.location strong{font-size:9px}.location strong span{display:none}.location small{font-size:8px}.shade{background:linear-gradient(0deg,#211a29d9 0%,#211a2988 39%,#211a2915 72%),linear-gradient(90deg,#211a2960,transparent),linear-gradient(180deg,#211a2980,transparent 21%)}main{align-items:flex-end;padding:34px 20px 22px}.hero{padding-top:clamp(40px,15vh,150px)}.hero h1{font-size:clamp(64px,15vw,92px);margin-bottom:18px}.description{font-size:13px;margin-bottom:16px}.hero .eyebrow{margin-bottom:12px;font-size:10px}.actions{width:100%;max-width:390px}.game-button{min-height:49px}.panel{width:100%}.panel .fields{gap:10px}.panel .game-button{min-height:46px}.location{gap:6px}.cross{font-size:20px}.bottom .scene-controls button:first-child{max-width:140px}}@media(max-height:650px) and (min-width:701px){.top{padding-top:14px;padding-bottom:12px}.bottom{padding-top:10px;padding-bottom:14px}main{padding-top:10px;padding-bottom:15px}.hero h1{font-size:72px}.hero .description{margin-bottom:14px}.hero .game-button{min-height:43px}.panel{padding:17px}.players{max-height:120px}}
+/* Chapter 03: character cards and room UI */
+.online-panel{width:min(660px,100%)}.online-top{display:flex;justify-content:space-between;align-items:baseline}.room-code{display:flex;align-items:center;justify-content:space-between;border:1px solid #efb8c580;background:#201c29;padding:13px 16px;margin:16px 0}.room-code small{display:block;font:700 10px var(--mono);letter-spacing:.14em;color:var(--rose)}.room-code strong{display:block;font:900 32px var(--mono);letter-spacing:.2em;color:#fff1dc}.avatar-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0}.avatar-grid button{display:grid;place-items:center;background:#251e2c;border:1px solid #6f5264;min-height:64px;padding:6px}.avatar-grid button[aria-pressed=true]{border:2px solid #f3a9bf;background:#694459}.chibi{position:relative;display:inline-block;width:42px;height:48px;image-rendering:pixelated;flex:none;filter:drop-shadow(2px 3px 0 #191421)}.chibi i{position:absolute;top:3px;left:8px;width:26px;height:25px;background:var(--skin);border:3px solid var(--hair);box-shadow:4px 0 0 -1px var(--hair),-4px 0 0 -1px var(--hair);border-top-width:7px}.chibi i:after{content:'';position:absolute;top:7px;left:4px;width:4px;height:4px;background:#392733;box-shadow:10px 0 #392733,5px 6px 0 -1px #a86563}.chibi b{position:absolute;top:27px;left:7px;width:28px;height:15px;background:var(--outfit);border:3px solid #3b2c3b;box-shadow:-4px 1px 0 -1px var(--skin),4px 1px 0 -1px var(--skin)}.chibi b:after{content:'';position:absolute;top:0;left:9px;height:9px;width:4px;background:#f7e6ce}.chibi em{position:absolute;left:10px;top:42px;width:9px;height:6px;background:#362d38;box-shadow:13px 0 #362d38}.avatar-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:7px;margin:12px 0}.person{background:#211d29;border:1px solid #a37a8b66;padding:8px 5px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--cream);min-width:0;text-align:center}.person strong{font:700 11px var(--mono);overflow-wrap:anywhere}.person small{font:700 9px var(--mono);color:var(--rose)}.person.chosen{background:#6f475b;border-color:#ffe4e4;animation:arrive .4s}.person .minor-link{margin:0;font-size:9px}.chip .chibi{transform:scale(.6);margin:-9px}.special-card{margin:8px 0;padding:9px;border:1px solid #f5c88a;color:#f5c88a;font:700 11px var(--mono)}.special-card small{display:block;color:#fff1dc;font-size:9px}.local-person:hover{border-color:var(--rose)}.hero h1{letter-spacing:-.105em}.shade{background:linear-gradient(90deg,#181928e8 0%,#242234b5 24%,#28233138 52%,transparent 77%),linear-gradient(0deg,#171826d1,transparent 20%,transparent 87%,#1718268c)}.grain{opacity:.025}@media(max-width:700px){.avatar-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.avatar-grid button{min-height:55px;padding:2px}.avatar-grid .chibi{transform:scale(.85)}.online-panel .room-code strong{font-size:25px}.scene-controls{flex-wrap:wrap;justify-content:flex-end}.shade{background:linear-gradient(0deg,#171826e8 0%,#252133a6 46%,transparent 80%),linear-gradient(180deg,#1718268c,transparent 25%)}}
+
+/* V0.4 scene transition and fortune reveal */
+.world.scene-change canvas{animation:sceneReveal .65s ease-out;}@keyframes sceneReveal{from{opacity:.35;filter:brightness(.55)}to{opacity:1;filter:brightness(1)}}body.reduced .world.scene-change canvas{animation:none;}
+
+/* V0.5 cinematic HUD: preserve the scene and reduce dense chrome. */
+@media(min-width:701px){body[data-screen="game"] main{padding-left:clamp(24px,4.5vw,80px);padding-top:8px;padding-bottom:10px}body[data-screen="game"] .game-panel{max-width:480px;padding:21px}body[data-screen="game"] .fortune{padding:19px 16px}body[data-screen="game"] .fortune p{font-size:clamp(18px,1.6vw,25px);line-height:1.35}body[data-screen="game"] .shade{background:linear-gradient(90deg,#171826d9 0%,#24223480 25%,transparent 61%),linear-gradient(0deg,#171826bd,transparent 19%,transparent 89%,#17182669)}body[data-screen="game"] .progress{margin-bottom:12px}body[data-screen="game"] .panel-actions .game-button{min-height:47px}body[data-screen="game"] .top{padding-top:18px;padding-bottom:12px}body[data-screen="game"] .bottom{padding-top:10px;padding-bottom:18px}}
+.fortune{transform-origin:center top}.fortune p{overflow-wrap:anywhere}.chip.selected{box-shadow:0 0 15px #f3a9bf44}.chip.selected .chibi{animation:avatarHop .5s ease-out}@keyframes avatarHop{0%,100%{transform:scale(.6) translateY(0)}40%{transform:scale(.6) translateY(-7px)}}
+
+/* V0.6 — round presentation */
+.special-card{display:flex;gap:10px;align-items:center;border:1px solid #f3c889;background:linear-gradient(115deg,#583b38,#302735);padding:10px 12px;box-shadow:inset 0 0 0 3px #302735;animation:card-arrive .45s ease-out}.special-card .card-symbol{display:grid;place-items:center;min-width:30px;height:36px;border:1px solid #e8ba79;font-size:22px;color:#f7d6a0}.special-card small{font:400 11px/1.45 system-ui,sans-serif;margin-top:4px}.roulette-running .roulette-step{animation:roulette-pulse .35s var(--roulette-delay) both}.roulette-running .chosen,.roulette-running .selected{box-shadow:none}.fortune{position:relative;isolation:isolate;animation:fortune-open .55s cubic-bezier(.19,.82,.27,1) both}.fortune:after{content:'';position:absolute;inset:5px;border:1px solid #c49a8460;pointer-events:none}.fortune.no-reveal{animation:none}.chip.selected,.person.chosen{border-color:#ffe0b3;box-shadow:0 0 16px #efb17a50}.person.chosen .chibi{animation:avatar-celebrate .65s ease-out}.online-panel .avatar-roster{max-height:180px;overflow:auto}.online-panel .person.chosen small{color:#ffe0b3}@keyframes roulette-pulse{0%,100%{filter:brightness(1)}45%{filter:brightness(1.7);box-shadow:0 0 12px #ffcf9c}}@keyframes fortune-open{0%{opacity:.15;transform:perspective(600px) rotateX(-68deg) scaleY(.4)}100%{opacity:1;transform:none}}@keyframes card-arrive{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}@keyframes avatar-celebrate{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px) rotate(-4deg)}}
+
+/* Round motion respects the existing reduced-motion preference. */
+body.reduced .roulette-step,body.reduced .fortune,body.reduced .special-card{animation:none!important}
+#roomChat{margin-top:1rem;border-top:1px solid #ffffff30;padding-top:1rem}#roomChat summary{cursor:pointer;font-weight:bold}.chat-log{max-height:180px;overflow:auto;overflow-wrap:anywhere}.chat-log p{margin:6px 0}#chatForm{display:flex;gap:8px;margin:8px 0}#chatText{flex:1;min-width:0}#roomChat [data-mute]{margin:3px}
+
+.voice-panel{margin-top:1rem;padding:1rem;border:1px solid #b98ca966;border-radius:14px}.voice-panel .panel-actions{flex-wrap:wrap}.voice-panel button{min-height:44px}#voicePeers{display:flex;flex-wrap:wrap;gap:6px}@media(max-width:600px){.online-panel{max-width:100%;box-sizing:border-box}.online-panel .panel-actions{flex-wrap:wrap}.online-panel input{min-width:0;max-width:100%}#chatForm{display:flex;gap:6px}#chatText{flex:1;width:0}.voice-panel{padding:8px}}
+</style></head>
+<body><div class="world" aria-hidden="true"><canvas id="world"></canvas><div class="fallback" id="fallback" hidden><span>✿</span><p>LIGHTWEIGHT VIEW</p></div><div class="shade"></div><div class="grain"></div></div>
+<header class="top"><button class="wordmark" id="home" aria-label="Chaos Club home"><span class="mark">✿</span><span>CHAOS<span class="pink"> CLUB</span><small>カオスクラブ</small></span></button><div class="top-right"><span class="status"><i></i><span id="renderer">3D STREET</span></span><button class="icon-button" id="sound" aria-label="Toggle sound" title="Toggle sound">♪ <span id="soundState">OFF</span></button><button class="icon-button" id="settings" aria-label="Settings" title="Settings">⚙</button></div></header>
+<main id="app" tabindex="-1"></main>
+<footer class="bottom"><div class="location"><span class="cross">✦</span><div><small>YOU ARE IN / 01</small><strong>SAKURA STREET <span>桜通り</span></strong></div></div><div class="scene-controls"><button id="cycle" title="Change time of day"><span id="timeIcon">☀</span> <span id="sceneName">SPRING DAY</span></button><button id="arenaCycle" title="Switch 3D arena" aria-label="Switch 3D arena">MAP</button><button id="fullscreen" aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button></div><span class="build">PRIVATE CLUB / V.08.1</span></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog" class="dialog"><div id="dialogBody"></div></dialog>
+<script>/* Original age-appropriate starter deck. Each prompt is distinct. */
+(function(root){
+const packs={
+ truth:[
+ ["What is something you used to judge people for until you understood it yourself?",1],["What is a small decision that quietly changed the direction of your life?",1],["What is a compliment you struggle to believe even when it is sincere?",1],["When have you been completely sure you were right and later realized you were not?",3],["What is a belief you inherited without ever deciding whether you agreed with it?",1],["What is something you wish you had asked instead of making an assumption?",2],["What part of your personality comes out only when you feel completely comfortable?",1],["When has being right mattered less than keeping a friendship?",3],["What ordinary thing tells you more about a person than their words do?",1],["What is a time you were more attached to winning an argument than understanding it?",3],["What is something you are getting better at admitting you do not know?",2],["What is a competition you stopped caring about once you realized the prize did not matter?",2],["If your decisions had a recurring theme, what would it be?",4],["What is a moment when a person surprised you in a way that changed your opinion of them?",2],["What truth about yourself took the longest to accept?",5],["What is a rule you follow in public but question in private?",3]],
+ dare:[
+ ["Give a thirty-second pitch for a belief you changed, explaining what changed your mind.",1],["Describe your current chapter of life as a movie synopsis without naming anyone.",1],["Defend the idea that being misunderstood can sometimes be a good thing.",3],["Invent a question that reveals more about a person than asking about their hobbies.",1],["Give a one-sentence speech that could change how people think about failure.",2],["Pitch a new holiday that celebrates something society does not value enough.",1],["Argue both sides of whether intentions matter more than outcomes.",3],["Explain a complicated idea you believe in using only everyday words.",2],["Tell a short story where the obvious villain turns out to have a reasonable argument.",1],["Choose an ordinary object and turn it into a metaphor for human relationships.",3],["Give a closing argument in an imaginary trial about whether second chances should be unlimited.",4],["Invent a fictional headline about the best possible version of your future.",2],["Give two equally convincing but opposite answers to a philosophical question of your choice.",5],["Describe an imaginary society where nobody can compare achievements, and explain one consequence.",2],["Create a thirty-second monologue from the perspective of your future self about a choice you face today.",5],["Pitch an invention that solves a social problem, then explain its biggest unintended consequence.",4]],
+ love:[
+ ["What makes someone feel easy to be yourself around?",1],["Can a crush change the way you interpret completely ordinary events?",2],["What would you want to learn about someone before deciding you like them?",1],["What does a healthy disagreement between two people who like each other look like?",1],["Can someone become less appealing after you see how they treat people they do not need?",3],["How can you tell whether you are excited about a person or about the possibility of a relationship?",2],["What is a quiet act of consideration that deserves more credit?",1],["What is a question you wish people asked each other earlier in dating?",2],["Can being too eager to impress someone stop them from getting to know you?",3],["What does mutual effort look like when two people express care differently?",1],["Should a relationship change your priorities or fit into the priorities you already have?",2],["If someone remembers every detail about you but rarely listens to your opinions, what would that tell you?",3],["What is a sign that two people bring out the best in each other?",1],["What matters more on a first date: feeling understood or discovering something unexpected?",1],["Can trying to be the perfect partner make a relationship less authentic?",4],["Would you want a relationship that challenges who you are or one that gives you room to become who you want?",5]],
+ filter:[
+ ["What is something people assume about confidence that you think is wrong?",2],["Have you ever agreed with a group opinion just to avoid becoming the odd one out?",3],["What is a behavior people call honesty when it is actually a lack of consideration?",3],["What is the difference between being independent and refusing to ask for help?",4],["When have you mistaken someone being quiet for them being uninterested?",2],["What is a socially accepted habit that would seem absurd if everyone explained why they do it?",3],["What is something people demand from others but rarely offer themselves?",4],["If every excuse you made came with a more accurate explanation, what pattern might appear?",5],["What is a personal preference that people unfairly treat as a moral issue?",3],["Can a person be kind in private and unfair in public without noticing the contradiction?",4],["What is a question people avoid because an answer might change how they see themselves?",5],["Which is more difficult: admitting you were unfair or accepting that someone was unfair to you?",3]],
+ friends:[
+ ["Who would defend their best friend in public but disagree with them in private?", 5],["Who would be the first to abandon the group's plans for a crush?", 5],["Who would be the most different if they stopped caring about people's opinions?", 5],["Who would forgive a betrayal but remember it forever?", 5],["Who would win a debate about something they know absolutely nothing about?", 5],["Who would break their own rules for someone they love?", 5],["Who would struggle the most to accept a brutally honest opinion?", 5],["Who would choose being right over ending an argument?", 5],["Who would give the best advice and make the exact opposite decision?", 5],["Who would become a completely different person around their crush?", 5],["Who would accidentally turn a talking stage into a three-season emotional drama?", 5],["Who would say \"I'm done with them\" and change their mind the next morning?", 5],["Who would develop feelings during a fake-dating movie plot?", 5],["Who would plan their entire future after one good conversation?", 5],["Who would write the longest paragraph and ultimately send \"okay\"?", 5],["Who would make the most complicated decision between love and ambition?", 5]],
+ deep:[
+ ["What ordinary memory would you keep if you could save only one from this year?",1],["What does feeling genuinely understood mean to you?",1],["What ability would change your life most if learning it took no effort?",1],["Can a friendship remain strong even when two people grow in different directions?",1],["What is a quiet achievement that matters to you more than public recognition?",1],["What value would you want your future self to protect even if everything else changed?",2],["What has someone's unexpected kindness taught you about people?",1],["Is home more about where you belong or where you are free to be yourself?",2],["What would you pursue if you knew nobody would compare your progress with theirs?",2],["What is something you understand differently now than you did a year ago?",2],["How do you tell the difference between feeling comfortable and feeling accepted?",2],["What would you want your younger self to know about outgrowing expectations?",2]],
+ chaos:[
+ ["If everyone had a personal instruction manual, what would be the first line of yours?",1],["If every decision came with a preview of its consequences, would life become better or worse?",3],["If you could ask a future historian one question about our generation, what would it be?",3],["If your personality could be represented by a room, what would surprise visitors?",1],["If everyone could hear one sentence from their future self, what kind of sentence would be most useful?",2],["If memories could be traded like books, would you ever exchange one for someone else's perspective?",4],["If your friend group had to design a new society, what would its first principle be?",2],["If you could remove one social convention overnight, what unexpected consequence might follow?",5],["If a machine could tell you whether a belief was truly yours or learned from others, would you use it?",4],["If every person had a public score for kindness, would genuine kindness become more or less common?",5],["If you could create a parallel universe where one major social rule never existed, which rule would you choose?",4],["If the world gave everyone exactly what they deserved for one day, what would be the hardest thing to define?",5]]};
+const labels={truth:'Truth',dare:'Dare',love:'Love Life',filter:'No Filter',friends:'Friendship Destroyer',deep:'Deep Conversations',chaos:'Chaos Card'};
+const deck=Object.entries(packs).flatMap(([category,items])=>items.map(([text,intensity],i)=>({id:`${category}-${i+1}`,category,intensity,type:category==='friends'?'vote':category==='dare'?'dare':'prompt',text,tags:[category],groupParticipation:false,voting:category==='friends'})));
+
+// Reviewed modern-dating expansion; themes are metadata, not additional game modes.
+const modern={
+ "love": [
+  [
+   "talking-stage",
+   3,
+   "At what point does avoiding a conversation about the future become a decision about the future?"
+  ],
+  [
+   "situationships",
+   4,
+   "If two people give the same relationship completely different meanings, whose responsibility is it to address that?"
+  ],
+  [
+   "casual-dating",
+   4,
+   "What is the difference between giving someone freedom and leaving them in uncertainty?"
+  ],
+  [
+   "modern-dating",
+   3,
+   "When is a communication preference a genuine incompatibility rather than a problem to fix?"
+  ],
+  [
+   "red-flags",
+   4,
+   "Which red flag do people mistake for confidence?"
+  ],
+  [
+   "ex-files",
+   4,
+   "What would need to change for two people to build a healthier friendship after a breakup?"
+  ],
+  [
+   "boundaries",
+   3,
+   "Can a personal boundary be reasonable even if the other person does not understand it?"
+  ],
+  [
+   "situationships",
+   5,
+   "If a relationship looks wonderful from the outside but feels exhausting on the inside, what should matter more?"
+  ],
+  [
+   "modern-dating",
+   4,
+   "Which tells you more about a person's intentions: what they explain or what they consistently leave unexplained?"
+  ],
+  [
+   "casual-dating",
+   5,
+   "Can staying in a relationship out of kindness eventually become unkind?"
+  ],
+  [
+   "red-flags",
+   5,
+   "Which supposedly romantic gesture can actually feel controlling?"
+  ],
+  [
+   "talking-stage",
+   4,
+   "Would you rather someone admit they are unsure or promise something they cannot deliver?"
+  ],
+  [
+   "ex-files",
+   5,
+   "Can you accept an ending without ever understanding why it happened?"
+  ],
+  [
+   "modern-dating",
+   5,
+   "Is an unclear promise more unfair than an honest rejection?"
+  ],
+  [
+   "boundaries",
+   4,
+   "When does playful flirting stop being harmless in a relationship?"
+  ],
+  [
+   "talking-stage",
+   3,
+   "Can two people feel a connection for completely different reasons?"
+  ],
+  [
+   "casual-dating",
+   3,
+   "Is being clear about your intentions enough if your behavior sends a different message?"
+  ],
+  [
+   "red-flags",
+   3,
+   "What kind of emotional maturity is easy to overlook because it is not dramatic?"
+  ],
+  [
+   "situationships",
+   4,
+   "What would make a promising relationship the wrong choice despite mutual respect?"
+  ],
+  [
+   "modern-dating",
+   4,
+   "Which expectation about dating would change most if nobody could see anyone else's relationship?"
+  ]
+ ],
+ "filter": [
+  [
+   "delulu",
+   3,
+   "What is a difference between evidence and an assumption that people forget when they like someone?"
+  ],
+  [
+   "delulu",
+   4,
+   "Can anticipating rejection change your behavior enough to create a misunderstanding?"
+  ],
+  [
+   "no-filter",
+   4,
+   "Why might being wanted feel more important to someone than being understood?"
+  ],
+  [
+   "no-filter",
+   5,
+   "What is more uncomfortable: discovering you misunderstood someone or realizing they misunderstood you?"
+  ],
+  [
+   "modern-dating",
+   5,
+   "What is the difference between being mysterious and being terrible at communication?"
+  ],
+  [
+   "talking-stage",
+   4,
+   "Can someone lose interest because they finally got to know the real person rather than the version they imagined?"
+  ],
+  [
+   "ex-files",
+   4,
+   "What makes a second chance a bad idea even when feelings remain?"
+  ],
+  [
+   "red-flags",
+   5,
+   "What dating double standard deserves to disappear?"
+  ],
+  [
+   "brutal-truth",
+   5,
+   "What relationship expectation once seemed obvious to you but now feels questionable?"
+  ],
+  [
+   "delulu",
+   5,
+   "If social media disappeared for a month, which dating misunderstandings would disappear with it?"
+  ],
+  [
+   "no-filter",
+   3,
+   "Why can a small moment with someone you like feel more important than it objectively is?"
+  ],
+  [
+   "modern-dating",
+   4,
+   "When does a difference in communication styles become a difference in emotional needs?"
+  ],
+  [
+   "brutal-truth",
+   5,
+   "When does trying to play it cool become simply being dishonest?"
+  ],
+  [
+   "situationships",
+   5,
+   "Is saying you are not ready for commitment fair if you keep acting like you are in a relationship?"
+  ],
+  [
+   "red-flags",
+   4,
+   "What romantic plot would become a completely different story if both characters communicated clearly?"
+  ],
+  [
+   "boundaries",
+   4,
+   "What is the difference between asking for reassurance and expecting someone to read your mind?"
+  ],
+  [
+   "ex-files",
+   5,
+   "Would an apology matter if the same behavior kept happening?"
+  ],
+  [
+   "delulu",
+   4,
+   "If you could see the assumptions behind every text you receive, would conversations become easier or harder?"
+  ],
+  [
+   "no-filter",
+   5,
+   "Which is harder: admitting you like someone or admitting you no longer do?"
+  ],
+  [
+   "modern-dating",
+   3,
+   "What is an explanation that sounds reasonable but does not actually resolve a disagreement?"
+  ]
+ ],
+ "truth": [
+  [
+   "brutal-truth",
+   3,
+   "What is a friendship lesson you learned by being wrong rather than by being right?"
+  ],
+  [
+   "brutal-truth",
+   4,
+   "When is being honest kinder than trying to avoid an awkward conversation?"
+  ],
+  [
+   "delulu",
+   5,
+   "What is a conclusion you once reached before you had enough information?"
+  ],
+  [
+   "modern-dating",
+   4,
+   "What relationship advice sounds wise until you apply it to a complicated real situation?"
+  ],
+  [
+   "boundaries",
+   3,
+   "What is something you wish people understood about saying no?"
+  ],
+  [
+   "no-filter",
+   5,
+   "What ordinary opinion of yours has an unexpectedly complicated reason behind it?"
+  ]
+ ],
+ "friends": [
+  [
+    "friendship-chaos",
+    5,
+    "Who would be the first to fall for their own dating delusions?"
+  ],
+  [
+    "friendship-chaos",
+    5,
+    "Who would reject their ideal type and fall for the complete opposite?"
+  ],
+  [
+    "friendship-chaos",
+    5,
+    "Who would need a board meeting with the entire friend group before replying to their crush?"
+  ],
+  [
+    "friendship-chaos",
+    5,
+    "Who would have the most unpredictable dating history ten years from now?"
+  ],
+  [
+    "friendship-chaos",
+    5,
+    "Who would be the hardest to defeat in a battle of persuasion?"
+  ],
+  [
+    "friendship-chaos",
+    5,
+    "Who would question their entire existence after watching a philosophical movie?"
+  ]
+],
+ "deep": [
+  [
+   "boundaries",
+   3,
+   "How can friends disagree without making each other feel dismissed?"
+  ],
+  [
+   "love-and-chaos",
+   4,
+   "Can a person trust someone's intentions and still doubt their judgment?"
+  ],
+  [
+   "ex-files",
+   4,
+   "What is something a disappointing experience can teach you that a successful one cannot?"
+  ],
+  [
+   "boundaries",
+   5,
+   "How do you know when it is time to stop trying to change someone?"
+  ]
+ ],
+ "chaos": [
+  [
+   "delulu",
+   4,
+   "Design a fictional dating show where contestants must resolve moral dilemmas rather than compete for attention."
+  ],
+  [
+   "modern-dating",
+   5,
+   "Invent a fictional matching app that pairs people by the beliefs they are willing to reconsider."
+  ],
+  [
+   "no-filter",
+   5,
+   "Imagine a world where every misunderstanding must be resolved within twenty-four hours. What changes first?"
+  ],
+  [
+   "red-flags",
+   4,
+   "Invent a fictional relationship law that sounds fair at first but creates an unexpected dilemma."
+  ]
+ ]
+};
+for(const [category,items] of Object.entries(modern)){for(const [theme,intensity,text] of items){deck.push({id:`modern-${category}-${deck.length+1}`,category,intensity,type:category==='friends'?'vote':'prompt',text,tags:[category,theme],groupParticipation:false,voting:category==='friends'});}}
+const editionRows=[
+  ["truth", 1, "What is a small moment that made you rethink what really matters?", "किस छोटे से पल ने तुम्हें दोबारा सोचने पर मजबूर किया कि ज़िंदगी में असल में क्या मायने रखता है?", "Kis chhote se moment ne tumhe rethink karne par majboor kiya ki life mein actually kya matter karta hai?"],
+  ["truth", 2, "What is a misunderstanding that taught you to ask questions instead of guessing?", "किस गलतफहमी ने तुम्हें अंदाज़ा लगाने के बजाय सवाल पूछना सिखाया?", "Kis misunderstanding ne tumhe guess karne ke bajaye questions poochhna sikhaya?"],
+  ["truth", 3, "What is an opinion you would still defend if nobody in the room agreed?", "अगर कमरे में कोई भी सहमत न हो, तब भी तुम किस राय का समर्थन करोगे?", "Agar room mein koi bhi agree na kare, tab bhi tum kaunsi opinion defend karoge?"],
+  ["truth", 4, "Have you ever acted unbothered when you were actually overthinking?", "क्या कभी तुमने चिंता होते हुए भी ऐसे दिखाया कि कोई फर्क नहीं पड़ता?", "Kabhi overthink karte hue bhi unbothered banne ki acting ki hai?"],
+  ["truth", 5, "If your life had an unreliable narrator, what would they get wrong about you?", "अगर तुम्हारी ज़िंदगी की कहानी सुनाने वाला भरोसेमंद न हो, तो वह तुम्हारे बारे में क्या गलत बताएगा?", "Agar tumhari life ka narrator unreliable ho, toh woh tumhare baare mein kya galat batayega?"],
+  ["dare", 1, "Invent a question that sounds simple but has no easy answer.", "एक ऐसा सवाल बनाओ जो सुनने में आसान लगे लेकिन उसका जवाब आसान न हो।", "Ek aisa question invent karo jo simple lage par jiska answer easy na ho."],
+  ["dare", 2, "Give a twenty-second speech defending an everyday habit that people underestimate.", "किसी ऐसी रोज़मर्रा की आदत के समर्थन में बीस सेकंड बोलो जिसकी अहमियत लोग कम समझते हैं।", "Ek underrated everyday habit ko defend karte hue twenty-second speech do."],
+  ["dare", 3, "Pitch a fictional app that helps people understand disagreements instead of winning them.", "एक ऐसे काल्पनिक ऐप का आइडिया दो जो लोगों को बहस जीतने के बजाय मतभेद समझने में मदद करे।", "Ek fictional app pitch karo jo logon ko arguments jeetne ke bajaye disagreements samajhne mein help kare."],
+  ["dare", 4, "Argue both sides of whether it is better to be respected or understood.", "इस बात के दोनों पक्षों पर तर्क दो कि सम्मान पाना बेहतर है या समझा जाना।", "Respected hona better hai ya understood hona, dono sides argue karo."],
+  ["dare", 5, "Give a closing statement in a fictional courtroom defending the right to change your mind.", "एक काल्पनिक अदालत में अपनी राय बदलने के अधिकार के समर्थन में अंतिम दलील दो।", "Ek fictional courtroom mein apna mind change karne ke right ko defend karte hue closing statement do."],
+  ["love", 1, "What would make you feel comfortable disagreeing with someone on a first date?", "पहली डेट पर किसी से असहमत होने में तुम्हें क्या सहज महसूस कराएगा?", "First date par kisi se disagree karne mein kya tumhe comfortable feel karayega?"],
+  ["love", 2, "What is a sign that someone respects you even when they gain nothing from it?", "किस बात से पता चलता है कि कोई बिना किसी फायदे के भी तुम्हारा सम्मान करता है?", "Kis cheez se pata chalta hai ki koi bina kisi benefit ke bhi tumhari respect karta hai?"],
+  ["love", 3, "Can chemistry make you overlook incompatibility?", "क्या आकर्षण की वजह से अनमेल स्वभाव नज़रअंदाज़ हो सकता है?", "Kya chemistry ki wajah se incompatibility ignore ho sakti hai?"],
+  ["love", 4, "If one person wants commitment and the other wants casual dating, what is the fairest next step?", "अगर एक व्यक्ति प्रतिबद्ध रिश्ता चाहता है और दूसरा सामान्य डेटिंग, तो आगे क्या करना सही होगा?", "Ek person commitment chahta hai aur doosra casual dating: fairest next step kya hoga?"],
+  ["love", 5, "Would you rather hear an uncomfortable truth about a talking stage or keep guessing for weeks?", "बातचीत के शुरुआती दौर का असहज सच जानना बेहतर है या हफ्तों अंदाज़ा लगाना?", "Talking stage ka uncomfortable truth sunoge ya weeks tak guess karoge?"],
+  ["love", 5, "Should people be judged by the relationship mistakes they made before they knew better?", "क्या लोगों को रिश्तों में की गई उन पुरानी गलतियों से आँकना चाहिए जो उन्होंने बेहतर समझ आने से पहले की थीं?", "Kya logon ko unki past relationship mistakes se judge karna chahiye jo better understanding aane se pehle hui thi?"],
+  ["love", 5, "Can a person be a perfect match on paper and still be completely wrong for you?", "क्या कोई व्यक्ति देखने में बिल्कुल सही होकर भी तुम्हारे लिए गलत हो सकता है?", "Kya koi paper par perfect match hokar bhi tumhare liye completely wrong ho sakta hai?"],
+  ["love", 5, "Can wanting to be chosen get in the way of deciding whom you actually want to choose?", "क्या किसी की पसंद बनने की चाहत तुम्हें यह तय करने से रोक सकती है कि तुम खुद किसे चुनना चाहते हो?", "Kya kisi ki choice banne ki chahat tumhe yeh decide karne se rok sakti hai ki tum khud kise choose karna chahte ho?"],
+  ["filter", 1, "What dating norm would seem strange if nobody had grown up watching romantic movies?", "अगर कोई रोमांटिक फिल्में देखकर बड़ा न हुआ होता, तो डेटिंग का कौन सा चलन अजीब लगता?", "Agar koi romantic movies dekhkar bada na hua hota, toh dating ka kaunsa norm strange lagta?"],
+  ["filter", 2, "Can two people remember the same conversation completely differently without either of them lying?", "क्या दो लोग एक ही बातचीत को बिल्कुल अलग तरीके से याद कर सकते हैं, बिना किसी के झूठ बोले?", "Kya do log same conversation ko completely alag tarah yaad kar sakte hain bina kisi ke jhooth bole?"],
+  ["filter", 3, "What responsibility do we have for expectations we never communicated?", "जिन उम्मीदों के बारे में हमने कभी बताया ही नहीं, उनकी ज़िम्मेदारी हमारी कितनी है?", "Jo expectations humne kabhi communicate hi nahi ki, unki kitni responsibility hamari hai?"],
+  ["filter", 4, "When does playing it cool turn into poor communication?", "बेपरवाह दिखना कब खराब बातचीत की आदत बन जाता है?", "Playing it cool kab poor communication ban jata hai?"],
+  ["filter", 5, "Why is it sometimes easier to defend a decision than to admit it no longer makes sense?", "कभी-कभी यह मानने के बजाय किसी फैसले का बचाव करना आसान क्यों लगता है कि अब वह सही नहीं लगता?", "Kabhi-kabhi yeh admit karne ke bajaye kisi decision ko defend karna easy kyun lagta hai ki ab woh sense nahi banata?"],
+  ["filter", 5, "Which is harder to recognize: a bad situation that feels familiar or a good situation that feels unfamiliar?", "किसे पहचानना ज़्यादा मुश्किल है: बुरी परिस्थिति जो जानी-पहचानी लगे, या अच्छी परिस्थिति जो अनजानी लगे?", "Kise recognize karna harder hai: bad situation jo familiar lage, ya good situation jo unfamiliar lage?"],
+  ["filter", 5, "What relationship rule might be useful for one couple but unfair to another?", "रिश्ते का कौन सा नियम एक कपल के लिए उपयोगी लेकिन दूसरे के लिए अनुचित हो सकता है?", "Kaunsa relationship rule ek couple ke liye useful par doosre ke liye unfair ho sakta hai?"],
+  ["filter", 5, "If every apology included a specific plan to do better, how would relationships change?", "अगर हर माफ़ी के साथ सुधार का एक ठोस तरीका भी बताया जाए, तो रिश्ते कैसे बदलेंगे?", "Agar har apology ke saath better karne ka specific plan ho, toh relationships kaise change honge?"],
+  ["friends", 5, "Who would win a reality show without revealing their actual strategy?", "अपनी असली रणनीति बताए बिना रियलिटी शो कौन जीत जाएगा?", "Apni actual strategy reveal kiye bina reality show kaun jeetega?"],
+  ["friends", 5, "Who would be the most unpredictable if money and reputation didn't matter?", "अगर पैसा और प्रतिष्ठा मायने न रखें तो सबसे अप्रत्याशित कौन होगा?", "Agar money aur reputation matter na karein toh sabse unpredictable kaun hoga?"],
+  ["friends", 5, "Who would argue against their own opinion just to win a debate?", "सिर्फ बहस जीतने के लिए अपनी ही राय के खिलाफ तर्क कौन देगा?", "Sirf debate jeetne ke liye apni hi opinion ke against argue kaun karega?"],
+  ["friends", 5, "Who would survive longest in a world where lying was impossible?", "ऐसी दुनिया में कौन सबसे लंबे समय तक टिकेगा जहाँ झूठ बोलना असंभव हो?", "Jis duniya mein jhooth bolna impossible ho, wahan sabse lamba kaun tikega?"],
+  ["friends", 5, "Who would be the hardest person to understand even after knowing them for ten years?", "दस साल जानने के बाद भी किसे समझना सबसे मुश्किल होगा?", "Das saal jaanne ke baad bhi kise samajhna sabse mushkil hoga?"],
+  ["deep", 1, "What memory means something completely different to you now than when it happened?", "किस याद का मतलब आज तुम्हारे लिए उस समय से बिल्कुल अलग है जब वह घटना हुई थी?", "Kaunsi memory ka meaning aaj tumhare liye us time se completely different hai jab woh moment hua tha?"],
+  ["deep", 2, "How does someone earn trust in a situation where words are not enough?", "जहाँ सिर्फ बातें काफी न हों, वहाँ कोई भरोसा कैसे हासिल करता है?", "Jahan sirf words enough na hon, wahan koi trust kaise earn karta hai?"],
+  ["deep", 3, "How can you tell when you need time alone rather than a change in your surroundings?", "तुम कैसे पहचानते हो कि तुम्हें माहौल बदलने के बजाय अपने लिए कुछ समय चाहिए?", "Tum kaise pehchante ho ki surroundings change karne ke bajaye tumhe alone time chahiye?"],
+  ["deep", 4, "Can you care about someone without agreeing with their choices?", "क्या किसी के फैसलों से असहमत होकर भी उसकी परवाह कर सकते हो?", "Kisi ke choices se disagree karke bhi uski care kar sakte ho?"],
+  ["deep", 5, "Can a friendship be successful even if it does not last forever?", "क्या कोई दोस्ती हमेशा न टिकने के बावजूद सफल हो सकती है?", "Kya koi friendship forever na chalne ke baad bhi successful ho sakti hai?"],
+  ["chaos", 1, "If everyone could learn one thing from another person's perspective, what should it be?", "अगर हर इंसान किसी दूसरे के नज़रिए से एक बात सीख सके, तो वह क्या होनी चाहिए?", "Agar har person kisi doosre ke perspective se ek cheez seekh sake, toh woh kya honi chahiye?"],
+  ["chaos", 2, "If the internet could answer only one question per person each day, what would change?", "अगर इंटरनेट हर इंसान के दिन में सिर्फ एक सवाल का जवाब दे सके, तो क्या बदल जाएगा?", "Agar internet har person ke din mein sirf ek question ka answer de sake, toh kya change hoga?"],
+  ["chaos", 3, "If you could see the long-term impact of one ordinary decision, which kind of decision would you choose?", "अगर तुम किसी एक साधारण फैसले का लंबे समय का असर देख सको, तो किस तरह का फैसला चुनोगे?", "Agar tum ek ordinary decision ka long-term impact dekh sako, toh kis type ka decision choose karoge?"],
+  ["chaos", 4, "Imagine a world where people are rewarded for admitting they were wrong. What would improve and what could go wrong?", "एक ऐसी दुनिया की कल्पना करो जहाँ गलत होने की बात मानने पर इनाम मिले। क्या बेहतर होगा और क्या बिगड़ सकता है?", "Imagine karo ek world jahan galat hone ka admission reward hota hai. Kya improve hoga aur kya galat ho sakta hai?"],
+  ["chaos", 5, "If a court had to decide whether fairness means equal treatment or equal opportunity, which side would you argue?", "अगर अदालत तय करे कि निष्पक्षता का मतलब समान व्यवहार है या समान अवसर, तो तुम किस पक्ष में तर्क दोगे?", "Agar court decide kare ki fairness ka matlab equal treatment hai ya equal opportunity, toh tum kaunsi side argue karoge?"]
+];
+// Additional Friendship Destroyer cards (23 multilingual cards).
+editionRows.push(
+  ["friends", 5, "Who would make the most convincing fictional mastermind?", "काल्पनिक कहानी में सबसे विश्वसनीय मास्टरमाइंड कौन बनेगा?", "Fictional story mein sabse convincing mastermind kaun banega?"],
+  ["friends", 5, "Who would be the first to challenge an unfair rule everyone else accepted?", "जिस अनुचित नियम को सब मान लें, उसे सबसे पहले चुनौती कौन देगा?", "Jo unfair rule sab accept kar lein, use sabse pehle challenge kaun karega?"],
+  ["friends", 5, "Who would negotiate their way out of an impossible situation?", "किसी असंभव परिस्थिति से बातचीत के ज़रिए कौन निकल जाएगा?", "Impossible situation se negotiation karke kaun nikal jayega?"],
+  ["friends", 5, "If everyone switched personalities for a week, whose life would be the most confusing?", "अगर सबकी पर्सनैलिटी एक हफ्ते के लिए बदल जाए तो किसकी ज़िंदगी सबसे उलझ जाएगी?", "Agar sabki personalities ek week ke liye switch ho jayein, toh kiski life sabse confusing hogi?"],
+  ["friends", 5, "If this group founded a country, who would lead the opposition?", "अगर यह ग्रुप अपना देश बनाए तो विपक्ष का नेता कौन होगा?", "Agar yeh group apna country banaye toh opposition ko kaun lead karega?"],
+  ["friends", 5, "If everyone became famous overnight, who would have the wildest Wikipedia page?", "अगर सब रातोंरात मशहूर हो जाएँ तो किसका विकिपीडिया पेज सबसे अनोखा होगा?", "Agar sab overnight famous ho jayein toh kiska Wikipedia page sabse wild hoga?"],
+  ["friends", 5, "If this group were a reality show, who would get the most screen time?", "अगर यह ग्रुप रियलिटी शो होता तो सबसे ज़्यादा स्क्रीन टाइम किसे मिलता?", "Agar yeh group reality show hota toh sabse zyada screen time kise milta?"],
+  ["friends", 5, "If aliens asked one person to explain humanity, who should absolutely not be selected?", "अगर एलियंस किसी एक इंसान से मानवता समझाने को कहें तो किसे बिल्कुल नहीं चुनना चाहिए?", "Agar aliens ek person se humanity explain karne ko bolein toh kise bilkul select nahi karna chahiye?"],
+  ["friends", 5, "If everyone could see ten years into their future, who would refuse to look?", "अगर सब दस साल आगे का भविष्य देख सकें तो देखने से कौन मना करेगा?", "Agar sab apna das saal aage ka future dekh sakein toh kaun dekhne se mana karega?"],
+  ["friends", 5, "If the group had to solve a fictional murder mystery, who would accidentally derail the entire investigation?", "अगर ग्रुप को एक काल्पनिक मर्डर मिस्ट्री सुलझानी हो तो पूरी जाँच गलती से कौन भटका देगा?", "Agar group ko fictional murder mystery solve karni ho toh investigation accidentally kaun derail karega?"],
+  ["friends", 5, "If everyone's decisions were narrated by a sarcastic narrator, whose life would be the funniest?", "अगर सबके फैसलों पर एक व्यंग्यात्मक नैरेटर टिप्पणी करे तो किसकी ज़िंदगी सबसे मज़ेदार लगेगी?", "Agar sabke decisions ek sarcastic narrator narrate kare toh kiski life sabse funny hogi?"],
+  ["friends", 5, "If you could borrow one friend's intelligence, confidence or creativity for a day, whose would you choose?", "अगर एक दिन के लिए किसी दोस्त की बुद्धिमत्ता, आत्मविश्वास या रचनात्मकता ले सको तो किसे चुनोगे?", "Agar ek din ke liye kisi friend ki intelligence, confidence ya creativity borrow kar sako toh kise choose karoge?"],
+  ["friends", 5, "If the group had a fictional secret society, who would accidentally become its leader?", "अगर ग्रुप की कोई काल्पनिक गुप्त संस्था हो तो गलती से उसका नेता कौन बन जाएगा?", "Agar group ki fictional secret society ho toh accidentally uska leader kaun banega?"],
+  ["friends", 5, "Who would turn down fame to preserve their privacy?", "अपनी निजता बचाने के लिए प्रसिद्धि कौन ठुकरा देगा?", "Apni privacy preserve karne ke liye fame kaun reject karega?"],
+  ["friends", 5, "Who would accept a million dollars to spend a year without social media?", "दस लाख डॉलर के बदले एक साल सोशल मीडिया से दूर रहने को कौन तैयार होगा?", "Ek million dollars ke badle ek saal social media ke bina rehne ko kaun ready hoga?"],
+  ["friends", 5, "Who would choose to know every truth rather than live with uncertainty?", "अनिश्चितता में जीने के बजाय हर सच जानना कौन चुनेगा?", "Uncertainty mein jeene ke bajaye har truth jaanna kaun choose karega?"],
+  ["friends", 5, "Who would restart their entire life with their current knowledge?", "आज की समझ के साथ अपनी पूरी ज़िंदगी दोबारा शुरू करना कौन चाहेगा?", "Current knowledge ke saath apni entire life restart kaun karna chahega?"],
+  ["friends", 5, "Who would give up their dream career for an entirely different adventure?", "एक बिल्कुल नए रोमांच के लिए अपने सपनों का करियर कौन छोड़ देगा?", "Completely different adventure ke liye apna dream career kaun chhod dega?"],
+  ["friends", 5, "Who would rather lose an argument than compromise their principles?", "अपने सिद्धांतों से समझौता करने के बजाय बहस हारना कौन पसंद करेगा?", "Apne principles compromise karne ke bajaye argument haarna kaun prefer karega?"],
+  ["friends", 5, "Who would make the biggest decision based entirely on intuition?", "सिर्फ अपने मन की आवाज़ पर सबसे बड़ा फैसला कौन लेगा?", "Sirf intuition ke basis par sabse bada decision kaun lega?"],
+  ["friends", 5, "Who would willingly debate their future self?", "अपने भविष्य के रूप से खुशी-खुशी बहस कौन करेगा?", "Apne future self se willingly debate kaun karega?"],
+  ["friends", 5, "Who would choose a fascinating but unpredictable life over a comfortable and predictable one?", "आरामदायक और तय ज़िंदगी की जगह दिलचस्प लेकिन अनिश्चित ज़िंदगी कौन चुनेगा?", "Comfortable aur predictable life ke bajaye fascinating par unpredictable life kaun choose karega?"],
+  ["friends", 5, "Who would have the most shocking character development if your friend group were a Netflix series?", "अगर तुम्हारा फ्रेंड ग्रुप नेटफ्लिक्स सीरीज़ होता तो किसके किरदार में सबसे चौंकाने वाला बदलाव आता?", "Agar tumhara friend group Netflix series hota toh kiska character development sabse shocking hota?"]
+);
+// Additional modern dating deck (100 multilingual cards).
+editionRows.push(
+
+  // 1–10: Casual Dating & Situationships
+
+  ["love", 5,
+    "Have you ever wanted a relationship without the responsibilities?",
+    "क्या कभी तुम्हें बिना ज़िम्मेदारियों वाला रिश्ता चाहिए था?",
+    "Kabhi bina responsibilities wala relationship chahiye tha?"
+  ],
+  ["love", 5,
+    "Would you choose a situationship over a serious relationship?",
+    "क्या तुम सीरियस रिलेशनशिप की जगह सिचुएशनशिप चुनोगे?",
+    "Serious relationship ki jagah situationship choose karoge?"
+  ],
+  ["filter", 5,
+    "Have you ever pretended to be casual when you actually caught feelings?",
+    "क्या कभी तुमने फीलिंग्स होने के बावजूद कैज़ुअल होने का दिखावा किया है?",
+    "Kabhi feelings hone ke baad bhi casual hone ka pretend kiya hai?"
+  ],
+  ["love", 5,
+    "Can two people act like a couple without actually being one?",
+    "क्या दो लोग बिना रिलेशनशिप में हुए कपल की तरह रह सकते हैं?",
+    "Kya do log relationship mein bina hue couple ki tarah reh sakte hain?"
+  ],
+  ["filter", 5,
+    "Have you ever been in a relationship that never quite became official?",
+    "क्या कभी तुम ऐसे रिश्ते में रहे हो जो कभी आधिकारिक नहीं बन पाया?",
+    "Kabhi aise relationship mein rahe ho jo kabhi official nahi hua?"
+  ],
+  ["love", 5,
+    "Would you date someone who refuses to put a label on the relationship?",
+    "क्या तुम किसी ऐसे इंसान को डेट करोगे जो रिश्ते को कोई नाम नहीं देना चाहता?",
+    "Kisi aise person ko date karoge jo relationship ko label nahi dena chahta?"
+  ],
+  ["filter", 5,
+    "Have you ever confused mixed signals with romantic chemistry?",
+    "क्या कभी तुमने मिक्स्ड सिग्नल्स को रोमांटिक केमिस्ट्री समझ लिया है?",
+    "Kabhi mixed signals ko romantic chemistry samajh liya hai?"
+  ],
+  ["love", 5,
+    "Can a casual relationship turn into genuine love?",
+    "क्या कैज़ुअल रिश्ता सच्चे प्यार में बदल सकता है?",
+    "Kya casual relationship genuine love mein badal sakta hai?"
+  ],
+  ["filter", 5,
+    "Have you ever stayed in a situationship longer than you should have?",
+    "क्या कभी तुम किसी सिचुएशनशिप में ज़रूरत से ज़्यादा समय तक रहे हो?",
+    "Kabhi situationship mein zarurat se zyada time tak rahe ho?"
+  ],
+  ["love", 5,
+    "What scares you more: commitment or uncertainty?",
+    "तुम्हें किससे ज़्यादा डर लगता है: कमिटमेंट से या अनिश्चितता से?",
+    "Commitment aur uncertainty mein se kisse zyada darr lagta hai?"
+  ],
+
+  // 11–20: Flirting & Attraction
+
+  ["filter", 5,
+    "Have you ever flirted with someone just because you were bored?",
+    "क्या कभी तुमने सिर्फ बोरियत की वजह से किसी से फ्लर्ट किया है?",
+    "Kabhi sirf bore hone ki wajah se kisi se flirt kiya hai?"
+  ],
+  ["love", 5,
+    "What is the smallest thing someone can do that makes you instantly attracted to them?",
+    "किसी की कौन सी छोटी सी बात तुम्हें तुरंत उनकी तरफ आकर्षित करती है?",
+    "Kisi ki kaunsi chhoti si cheez tumhe instantly attract karti hai?"
+  ],
+  ["filter", 5,
+    "Have you ever enjoyed flirting more than actually dating?",
+    "क्या कभी तुम्हें डेटिंग से ज़्यादा फ्लर्टिंग पसंद आई है?",
+    "Kabhi dating se zyada flirting enjoy ki hai?"
+  ],
+  ["love", 5,
+    "Would you make the first move if you really liked someone?",
+    "अगर तुम्हें कोई बहुत पसंद हो तो क्या तुम पहला कदम उठाओगे?",
+    "Agar koi bahut pasand ho toh first move karoge?"
+  ],
+  ["filter", 5,
+    "Have you ever misinterpreted friendliness as flirting?",
+    "क्या कभी तुमने किसी के दोस्ताना व्यवहार को फ्लर्टिंग समझ लिया है?",
+    "Kabhi friendliness ko flirting samajh liya hai?"
+  ],
+  ["love", 5,
+    "What kind of flirting makes you nervous in a good way?",
+    "किस तरह की फ्लर्टिंग तुम्हें अच्छी वाली घबराहट देती है?",
+    "Kis type ki flirting tumhe achhe way mein nervous karti hai?"
+  ],
+  ["filter", 5,
+    "Have you ever rehearsed a message before sending it to your crush?",
+    "क्या कभी तुमने अपने क्रश को मैसेज भेजने से पहले उसकी प्रैक्टिस की है?",
+    "Kabhi crush ko message bhejne se pehle rehearse kiya hai?"
+  ],
+  ["love", 5,
+    "Would you rather be called cute or irresistible?",
+    "तुम क्यूट कहलाना पसंद करोगे या बेहद आकर्षक?",
+    "Cute kehlana pasand karoge ya irresistible?"
+  ],
+  ["filter", 5,
+    "Have you ever liked someone more after discovering they liked you?",
+    "क्या कभी किसी के तुम्हें पसंद करने की बात जानकर तुम उन्हें ज़्यादा पसंद करने लगे हो?",
+    "Kabhi pata chalne ke baad ki koi tumhe like karta hai, woh aur pasand aaya hai?"
+  ],
+  ["love", 5,
+    "What is your biggest weakness when someone flirts with you?",
+    "जब कोई तुमसे फ्लर्ट करता है तो तुम्हारी सबसे बड़ी कमज़ोरी क्या होती है?",
+    "Jab koi tumse flirt karta hai toh tumhari sabse badi weakness kya hoti hai?"
+  ],
+
+  // 21–30: Exes & Unfinished Business
+
+  ["filter", 5,
+    "Have you ever missed an ex but refused to admit it?",
+    "क्या कभी तुम्हें अपने एक्स की याद आई लेकिन तुमने माना नहीं?",
+    "Kabhi ex ki yaad aayi hai par admit nahi kiya?"
+  ],
+  ["love", 5,
+    "Would you ever give an ex a second chance?",
+    "क्या तुम कभी अपने एक्स को दूसरा मौका दोगे?",
+    "Kabhi apne ex ko second chance doge?"
+  ],
+  ["filter", 5,
+    "Have you ever compared someone new to your ex?",
+    "क्या कभी तुमने किसी नए इंसान की तुलना अपने एक्स से की है?",
+    "Kabhi kisi naye person ko apne ex se compare kiya hai?"
+  ],
+  ["love", 5,
+    "Can you genuinely be friends with someone you once loved?",
+    "क्या तुम सच में किसी ऐसे इंसान के दोस्त रह सकते हो जिससे कभी प्यार था?",
+    "Kya kisi aise person ke genuinely friends reh sakte ho jisse kabhi pyaar tha?"
+  ],
+  ["filter", 5,
+    "Have you ever checked your ex's profile out of curiosity?",
+    "क्या कभी तुमने उत्सुकता में अपने एक्स की प्रोफाइल देखी है?",
+    "Kabhi curiosity mein ex ki profile check ki hai?"
+  ],
+  ["love", 5,
+    "What would make you consider getting back with an ex?",
+    "किस वजह से तुम अपने एक्स के साथ वापस जाने के बारे में सोचोगे?",
+    "Kis wajah se ex ke saath wapas jaane ka sochoge?"
+  ],
+  ["filter", 5,
+    "Have you ever regretted rejecting someone?",
+    "क्या कभी तुम्हें किसी को रिजेक्ट करने का पछतावा हुआ है?",
+    "Kabhi kisi ko reject karne ka regret hua hai?"
+  ],
+  ["love", 5,
+    "Would you rather receive closure or never hear from your ex again?",
+    "तुम क्लोज़र चाहोगे या अपने एक्स से फिर कभी बात नहीं करना चाहोगे?",
+    "Closure chahiye ya ex se dobara kabhi baat nahi karni?"
+  ],
+  ["filter", 5,
+    "Have you ever missed the memories more than the actual person?",
+    "क्या कभी तुम्हें इंसान से ज़्यादा उसके साथ बिताए पल याद आए हैं?",
+    "Kabhi person se zyada uske saath ki memories miss ki hain?"
+  ],
+  ["love", 5,
+    "Do you believe in the right person at the wrong time?",
+    "क्या तुम सही इंसान और गलत समय वाली बात पर विश्वास करते हो?",
+    "Right person, wrong time wali theory par believe karte ho?"
+  ],
+
+  // 31–40: Red Flags & Dating Confessions
+
+  ["filter", 5,
+    "What is a red flag you once mistook for a green flag?",
+    "कौन सा रेड फ्लैग है जिसे तुमने कभी ग्रीन फ्लैग समझा था?",
+    "Kaunsa red flag hai jise kabhi green flag samjha tha?"
+  ],
+  ["filter", 5,
+    "What is your own biggest dating red flag?",
+    "डेटिंग में तुम्हारा अपना सबसे बड़ा रेड फ्लैग क्या है?",
+    "Dating mein tumhara khud ka sabse bada red flag kya hai?"
+  ],
+  ["love", 5,
+    "What is an instant deal-breaker for you?",
+    "तुम्हारे लिए ऐसी कौन सी बात है जिससे रिश्ता तुरंत खत्म हो सकता है?",
+    "Tumhare liye instant relationship deal-breaker kya hai?"
+  ],
+  ["filter", 5,
+    "Have you ever ignored your friends' relationship advice and regretted it?",
+    "क्या कभी दोस्तों की रिलेशनशिप सलाह न मानकर तुम्हें पछतावा हुआ है?",
+    "Kabhi friends ki relationship advice ignore karke regret hua hai?"
+  ],
+  ["love", 5,
+    "Would you date someone with completely different values from yours?",
+    "क्या तुम किसी ऐसे इंसान को डेट करोगे जिसकी सोच और मूल्य तुमसे बिल्कुल अलग हों?",
+    "Kisi aise person ko date karoge jiski values tumse completely different hain?"
+  ],
+  ["filter", 5,
+    "Have you ever mistaken possessiveness for affection?",
+    "क्या कभी तुमने अधिकार जताने को प्यार समझ लिया है?",
+    "Kabhi possessiveness ko affection samajh liya hai?"
+  ],
+  ["love", 5,
+    "What is a dating behavior that people normalize but you dislike?",
+    "डेटिंग में ऐसी कौन सी आदत है जिसे लोग सामान्य मानते हैं लेकिन तुम्हें पसंद नहीं है?",
+    "Kaunsa dating behavior log normalize karte hain par tumhe pasand nahi?"
+  ],
+  ["filter", 5,
+    "Have you ever made excuses for someone's bad behavior because you liked them?",
+    "क्या कभी किसी को पसंद करने की वजह से तुमने उनके गलत व्यवहार को सही ठहराया है?",
+    "Kabhi kisi ko like karne ki wajah se uske bad behavior ko justify kiya hai?"
+  ],
+  ["filter", 5,
+    "What is your most irrational dating habit?",
+    "डेटिंग में तुम्हारी सबसे अतार्किक आदत क्या है?",
+    "Tumhari sabse irrational dating habit kya hai?"
+  ],
+  ["love", 5,
+    "Can someone be a good person but a terrible partner?",
+    "क्या कोई अच्छा इंसान होते हुए भी खराब पार्टनर हो सकता है?",
+    "Kya koi good person hoke bhi terrible partner ho sakta hai?"
+  ],
+
+  // 41–50: Jealousy & Loyalty
+
+  ["filter", 5,
+    "Have you ever felt jealous over someone you weren't even dating?",
+    "क्या कभी तुम्हें किसी ऐसे इंसान को लेकर जलन हुई है जिसे तुम डेट भी नहीं कर रहे थे?",
+    "Kabhi kisi aise person ke liye jealous hue ho jise date bhi nahi kar rahe the?"
+  ],
+  ["love", 5,
+    "Where do you draw the line between flirting and cheating?",
+    "तुम फ्लर्टिंग और धोखा देने के बीच सीमा कहाँ तय करते हो?",
+    "Flirting aur cheating ke beech line kahan draw karte ho?"
+  ],
+  ["filter", 5,
+    "Have you ever pretended not to be jealous?",
+    "क्या कभी तुमने जलन होने के बावजूद ऐसा दिखाया है कि तुम्हें फर्क नहीं पड़ता?",
+    "Kabhi jealous hoke bhi pretend kiya hai ki farak nahi padta?"
+  ],
+  ["love", 5,
+    "Can emotional cheating hurt as much as other forms of cheating?",
+    "क्या भावनात्मक धोखा भी बाकी तरह के धोखे जितना दर्द दे सकता है?",
+    "Kya emotional cheating bhi doosri tarah ki cheating jitna hurt kar sakti hai?"
+  ],
+  ["filter", 5,
+    "Have you ever overthought someone's interaction with another person?",
+    "क्या कभी तुमने किसी की दूसरे इंसान से बातचीत को लेकर बहुत ज़्यादा सोचा है?",
+    "Kabhi kisi ki doosre person ke saath interaction ko overthink kiya hai?"
+  ],
+  ["love", 5,
+    "Would you be comfortable if your partner was still friends with their ex?",
+    "अगर तुम्हारा पार्टनर अपने एक्स का दोस्त हो तो क्या तुम सहज रहोगे?",
+    "Partner apne ex ka friend ho toh comfortable rahoge?"
+  ],
+  ["filter", 5,
+    "Have you ever been jealous of someone's relationship?",
+    "क्या कभी तुम्हें किसी और के रिश्ते से जलन हुई है?",
+    "Kabhi kisi aur ke relationship se jealous hue ho?"
+  ],
+  ["love", 5,
+    "Is jealousy proof of love or a sign of insecurity?",
+    "क्या जलन प्यार का सबूत है या असुरक्षा की निशानी?",
+    "Jealousy pyaar ka proof hai ya insecurity ka sign?"
+  ],
+  ["filter", 5,
+    "Have you ever mistaken someone's independence for lack of interest?",
+    "क्या कभी तुमने किसी की स्वतंत्रता को दिलचस्पी की कमी समझा है?",
+    "Kabhi kisi ki independence ko lack of interest samjha hai?"
+  ],
+  ["love", 5,
+    "Would you forgive someone who repeatedly broke your trust?",
+    "क्या तुम किसी ऐसे इंसान को माफ करोगे जिसने बार-बार तुम्हारा भरोसा तोड़ा हो?",
+    "Kisi aise person ko forgive karoge jisne baar-baar tumhara trust toda ho?"
+  ],
+
+  // 51–60: Intimacy & Emotional Closeness
+
+  ["love", 5,
+    "What makes you feel emotionally intimate with someone?",
+    "किस चीज़ से तुम्हें किसी के साथ भावनात्मक नज़दीकी महसूस होती है?",
+    "Kis cheez se tumhe kisi ke saath emotional closeness feel hoti hai?"
+  ],
+  ["filter", 5,
+    "Have you ever felt more connected during a conversation than during an entire date?",
+    "क्या कभी एक बातचीत में तुम्हें पूरी डेट से ज़्यादा जुड़ाव महसूस हुआ है?",
+    "Kabhi ek conversation mein poori date se zyada connection feel hua hai?"
+  ],
+  ["love", 5,
+    "What small gesture makes you feel genuinely cared for?",
+    "कौन सा छोटा सा इशारा तुम्हें एहसास दिलाता है कि किसी को तुम्हारी परवाह है?",
+    "Kaunsa chhota gesture tumhe feel karata hai ki kisi ko tumhari care hai?"
+  ],
+  ["love", 5,
+    "What feels more intimate: sharing secrets or sharing comfortable silence?",
+    "तुम्हें क्या ज़्यादा करीब महसूस कराता है: राज़ बाँटना या साथ चुपचाप बैठना?",
+    "Secrets share karna ya comfortable silence share karna, kya zyada intimate lagta hai?"
+  ],
+  ["filter", 5,
+    "Have you ever been scared of becoming emotionally attached?",
+    "क्या कभी तुम्हें किसी से भावनात्मक रूप से जुड़ने का डर लगा है?",
+    "Kabhi emotionally attached hone se darr laga hai?"
+  ],
+  ["love", 5,
+    "Would you prefer intense chemistry or a peaceful connection?",
+    "तुम ज़बरदस्त केमिस्ट्री पसंद करोगे या सुकून देने वाला जुड़ाव?",
+    "Intense chemistry prefer karoge ya peaceful connection?"
+  ],
+  ["filter", 5,
+    "Have you ever hidden your feelings because vulnerability scared you?",
+    "क्या कभी तुमने अपनी भावनाएँ इसलिए छिपाई हैं क्योंकि खुलकर बात करने से डर लगता था?",
+    "Kabhi vulnerable hone ke darr se apni feelings hide ki hain?"
+  ],
+  ["love", 5,
+    "What kind of affection makes you feel most appreciated?",
+    "किस तरह का प्यार जताना तुम्हें सबसे ज़्यादा खास महसूस कराता है?",
+    "Kis type ka affection tumhe sabse zyada appreciated feel karata hai?"
+  ],
+  ["love", 5,
+    "Can a relationship survive without emotional intimacy?",
+    "क्या भावनात्मक नज़दीकी के बिना कोई रिश्ता टिक सकता है?",
+    "Kya emotional intimacy ke bina relationship survive kar sakta hai?"
+  ],
+  ["filter", 5,
+    "What is something romantic that you secretly find overrated?",
+    "ऐसी कौन सी रोमांटिक चीज़ है जो तुम्हें अंदर ही अंदर ओवररेटेड लगती है?",
+    "Kaunsi romantic cheez secretly overrated lagti hai?"
+  ],
+
+  // 61–70: Boundaries, Consent & Compatibility
+
+  ["love", 5,
+    "What is one personal boundary you would never compromise on?",
+    "तुम्हारी कौन सी निजी सीमा है जिस पर तुम कभी समझौता नहीं करोगे?",
+    "Tumhari kaunsi personal boundary hai jispar kabhi compromise nahi karoge?"
+  ],
+  ["filter", 5,
+    "Have you ever agreed to something because you were afraid of disappointing someone?",
+    "क्या कभी तुम किसी को निराश करने के डर से किसी बात के लिए राज़ी हुए हो?",
+    "Kabhi kisi ko disappoint karne ke darr se kisi cheez ke liye agree kiya hai?"
+  ],
+  ["love", 5,
+    "Should couples discuss their boundaries before becoming serious?",
+    "क्या कपल्स को सीरियस होने से पहले अपनी सीमाओं पर बात करनी चाहिए?",
+    "Kya couples ko serious hone se pehle boundaries discuss karni chahiye?"
+  ],
+  ["love", 5,
+    "How important is it that both partners feel comfortable saying no?",
+    "दोनों पार्टनर्स का बिना झिझक ना कह पाना कितना ज़रूरी है?",
+    "Dono partners ka comfortably no bol pana kitna important hai?"
+  ],
+  ["filter", 5,
+    "What relationship expectation do you think is unfair?",
+    "रिलेशनशिप में कौन सी उम्मीद तुम्हें अनुचित लगती है?",
+    "Kaunsi relationship expectation tumhe unfair lagti hai?"
+  ],
+  ["love", 5,
+    "Should being in a relationship mean sharing every password?",
+    "क्या रिलेशनशिप में होने का मतलब हर पासवर्ड शेयर करना है?",
+    "Relationship mein hone ka matlab har password share karna hai?"
+  ],
+  ["love", 5,
+    "How would you handle a partner whose comfort level is different from yours?",
+    "अगर तुम्हारे पार्टनर की सहजता का स्तर तुमसे अलग हो तो तुम क्या करोगे?",
+    "Partner ka comfort level tumse different ho toh kaise handle karoge?"
+  ],
+  ["filter", 5,
+    "What is something couples should communicate about more openly?",
+    "कपल्स को किस चीज़ के बारे में ज़्यादा खुलकर बात करनी चाहिए?",
+    "Couples ko kis cheez ke baare mein zyada openly communicate karna chahiye?"
+  ],
+  ["love", 5,
+    "Would you rather have complete honesty or constant reassurance?",
+    "तुम पूरी ईमानदारी चाहोगे या लगातार आश्वासन?",
+    "Complete honesty chahiye ya constant reassurance?"
+  ],
+  ["love", 5,
+    "Can two people love each other and still be incompatible?",
+    "क्या दो लोग एक-दूसरे से प्यार करते हुए भी एक-दूसरे के लिए सही नहीं हो सकते?",
+    "Kya do log pyaar karte hue bhi incompatible ho sakte hain?"
+  ],
+
+  // 71–80: Modern Dating Culture
+
+  ["filter", 5,
+    "Have you ever deliberately delayed replying to look less interested?",
+    "क्या कभी तुमने कम दिलचस्पी दिखाने के लिए जानबूझकर देर से जवाब दिया है?",
+    "Kabhi kam interested dikhne ke liye jaanboojhkar late reply kiya hai?"
+  ],
+  ["love", 5,
+    "Is talking to multiple people before agreeing to exclusivity acceptable?",
+    "क्या एक्सक्लूसिव होने का फैसला करने से पहले कई लोगों से बात करना ठीक है?",
+    "Exclusive hone se pehle multiple logon se baat karna acceptable hai?"
+  ],
+  ["filter", 5,
+    "Have you ever lost interest because someone texted too much?",
+    "क्या कभी किसी के बहुत ज़्यादा मैसेज करने से तुम्हारी दिलचस्पी खत्म हुई है?",
+    "Kabhi kisi ke zyada text karne se interest lose hua hai?"
+  ],
+  ["love", 5,
+    "Is ghosting ever justified?",
+    "क्या बिना बताए बातचीत बंद कर देना कभी सही हो सकता है?",
+    "Kya ghosting kabhi justified ho sakti hai?"
+  ],
+  ["filter", 5,
+    "Have you ever read old chats just to relive a moment?",
+    "क्या कभी तुमने किसी पल को दोबारा महसूस करने के लिए पुरानी चैट पढ़ी है?",
+    "Kabhi koi moment relive karne ke liye old chats padhi hain?"
+  ],
+  ["love", 5,
+    "Would you prefer a private relationship or a publicly celebrated one?",
+    "तुम निजी रिश्ता पसंद करोगे या ऐसा रिश्ता जिसे सबके सामने सेलिब्रेट किया जाए?",
+    "Private relationship prefer karoge ya publicly celebrated relationship?"
+  ],
+  ["filter", 5,
+    "Have you ever posted something hoping one specific person would see it?",
+    "क्या कभी तुमने कुछ सिर्फ इस उम्मीद में पोस्ट किया है कि कोई खास इंसान उसे देखे?",
+    "Kabhi kuch post kiya hai sirf is hope mein ki ek specific person dekhe?"
+  ],
+  ["love", 5,
+    "Does posting your partner online prove that you love them?",
+    "क्या अपने पार्टनर को ऑनलाइन पोस्ट करना प्यार का सबूत है?",
+    "Partner ko online post karna love ka proof hai?"
+  ],
+  ["filter", 5,
+    "Have you ever spent too much time decoding a single text message?",
+    "क्या कभी तुमने एक मैसेज का मतलब समझने में बहुत ज़्यादा समय बिताया है?",
+    "Kabhi ek text message decode karne mein bahut zyada time lagaya hai?"
+  ],
+  ["love", 5,
+    "Is the bare minimum being romanticized in modern dating?",
+    "क्या आजकल डेटिंग में मामूली प्रयासों को भी रोमांटिक बनाया जा रहा है?",
+    "Modern dating mein bare minimum ko romanticize kiya ja raha hai?"
+  ],
+
+  // 81–90: Brutally Honest Dating Opinions
+
+  ["filter", 5,
+    "Do you think you are difficult to date?",
+    "क्या तुम्हें लगता है कि तुम्हें डेट करना मुश्किल है?",
+    "Tumhe lagta hai tumhe date karna difficult hai?"
+  ],
+  ["love", 5,
+    "Would you rather be someone's first love or lasting love?",
+    "तुम किसी का पहला प्यार बनना चाहोगे या हमेशा रहने वाला प्यार?",
+    "Kisi ka first love banna chahoge ya lasting love?"
+  ],
+  ["filter", 5,
+    "Have you ever liked the idea of someone more than their actual personality?",
+    "क्या कभी तुम्हें किसी इंसान की असली पर्सनैलिटी से ज़्यादा उसकी कल्पना पसंद आई है?",
+    "Kabhi kisi ki actual personality se zyada uska idea pasand aaya hai?"
+  ],
+  ["love", 5,
+    "Is love enough to keep a relationship alive?",
+    "क्या किसी रिश्ते को बनाए रखने के लिए सिर्फ प्यार काफी है?",
+    "Kya relationship ko alive rakhne ke liye sirf love enough hai?"
+  ],
+  ["filter", 5,
+    "What is the pettiest reason you have ever lost interest in someone?",
+    "किस सबसे छोटी या बेवजह बात पर तुम्हारी किसी में दिलचस्पी खत्म हुई है?",
+    "Sabse petty reason kya tha jiski wajah se kisi mein interest lose hua?"
+  ],
+  ["love", 5,
+    "Would you date someone who is exactly like you?",
+    "क्या तुम बिल्कुल अपने जैसे इंसान को डेट करोगे?",
+    "Bilkul apne jaise person ko date karoge?"
+  ],
+  ["filter", 5,
+    "Have you ever romanticized someone who barely knew you?",
+    "क्या कभी तुमने किसी ऐसे इंसान को अपनी कल्पना में खास बना लिया है जो तुम्हें ठीक से जानता भी नहीं था?",
+    "Kabhi kisi aise person ko romanticize kiya hai jo tumhe properly jaanta bhi nahi tha?"
+  ],
+  ["love", 5,
+    "What matters more in dating: chemistry or consistency?",
+    "डेटिंग में क्या ज़्यादा मायने रखता है: केमिस्ट्री या लगातार प्रयास?",
+    "Dating mein kya zyada matter karta hai: chemistry ya consistency?"
+  ],
+  ["filter", 5,
+    "What is one dating double standard you cannot stand?",
+    "डेटिंग में कौन सा दोहरा मापदंड तुम्हें बिल्कुल पसंद नहीं है?",
+    "Dating ka kaunsa double standard tum bilkul tolerate nahi kar sakte?"
+  ],
+  ["love", 5,
+    "Would you choose being single over being in an uncertain relationship?",
+    "क्या तुम अनिश्चित रिश्ते में रहने की बजाय सिंगल रहना पसंद करोगे?",
+    "Uncertain relationship mein rehne se better single rehna choose karoge?"
+  ],
+
+  // 91–100: Maximum Chaos
+
+  ["filter", 5,
+    "Have you ever caught feelings for someone you initially disliked?",
+    "क्या कभी तुम्हें किसी ऐसे इंसान के लिए फीलिंग्स आई हैं जिसे तुम पहले पसंद नहीं करते थे?",
+    "Kabhi kisi aise person ke liye feelings aayi hain jise pehle like nahi karte the?"
+  ],
+  ["love", 5,
+    "Would you ever date someone from your close friend group?",
+    "क्या तुम कभी अपने करीबी दोस्तों के ग्रुप में किसी को डेट करोगे?",
+    "Kabhi apne close friend group mein kisi ko date karoge?"
+  ],
+  ["filter", 5,
+    "Have you ever denied having a crush because your friends would tease you?",
+    "क्या कभी तुमने दोस्तों के चिढ़ाने के डर से अपना क्रश छिपाया है?",
+    "Kabhi friends ke tease karne ke darr se apna crush hide kiya hai?"
+  ],
+  ["love", 5,
+    "Would you date your best friend if the feelings were mutual?",
+    "अगर दोनों की फीलिंग्स एक जैसी हों तो क्या तुम अपने बेस्ट फ्रेंड को डेट करोगे?",
+    "Feelings mutual ho toh apne best friend ko date karoge?"
+  ],
+  ["filter", 5,
+    "Have you ever had a crush on two people at the same time?",
+    "क्या कभी तुम्हें एक ही समय पर दो लोगों पर क्रश हुआ है?",
+    "Kabhi ek hi time par do logon par crush hua hai?"
+  ],
+  ["love", 5,
+    "Would you confess your feelings knowing you might get rejected?",
+    "रिजेक्शन की संभावना होने के बावजूद क्या तुम अपनी फीलिंग्स बता दोगे?",
+    "Rejection ka chance hone ke baad bhi feelings confess karoge?"
+  ],
+  ["filter", 5,
+    "What is the most embarrassing thing you have done to impress a crush?",
+    "अपने क्रश को इम्प्रेस करने के लिए तुमने सबसे शर्मनाक क्या किया है?",
+    "Crush ko impress karne ke liye sabse embarrassing kya kiya hai?"
+  ],
+  ["filter", 5,
+    "Have you ever planned an imaginary date with someone who didn't know you liked them?",
+    "क्या कभी तुमने किसी ऐसे इंसान के साथ काल्पनिक डेट सोची है जिसे तुम्हारी फीलिंग्स का पता भी नहीं था?",
+    "Kabhi kisi aise person ke saath imaginary date plan ki hai jise tumhari feelings ka pata bhi nahi tha?"
+  ],
+  ["love", 5,
+    "Would you rather risk an awkward confession or keep your feelings a secret forever?",
+    "तुम एक अजीब-सी स्वीकारोक्ति का जोखिम लोगे या अपनी फीलिंग्स हमेशा छिपाकर रखोगे?",
+    "Awkward confession ka risk loge ya feelings hamesha secret rakhoge?"
+  ],
+  ["filter", 5,
+    "What harmless dating opinion of yours would surprise your friends?",
+    "डेटिंग पर तुम्हारी कौन सी राय तुम्हारे दोस्तों को हैरान कर देगी?",
+    "Dating par tumhari kaunsi harmless opinion tumhare friends ko surprise kar degi?"
+  ]
+
+);
+// Localizations of the 22 English starter/modern friendship cards.
+const localizedBaseFriends = [
+  [
+    "friends",
+    5,
+    "Who would defend their best friend in public but disagree with them in private?",
+    "कौन अपने सबसे अच्छे दोस्त का सबके सामने साथ देगा लेकिन अकेले में उससे असहमत होगा?",
+    "Kaun apne best friend ko public mein defend karega par private mein disagree karega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would be the first to abandon the group's plans for a crush?",
+    "क्रश की वजह से ग्रुप का प्लान सबसे पहले कौन छोड़ेगा?",
+    "Crush ke liye group ke plans sabse pehle kaun chhodega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would be the most different if they stopped caring about people's opinions?",
+    "अगर लोगों की राय की परवाह करना बंद कर दें, तो सबसे ज़्यादा कौन बदल जाएगा?",
+    "Logon ki opinions ki parwah karna band kare toh sabse zyada kaun badal jayega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would forgive a betrayal but remember it forever?",
+    "धोखा माफ़ करके भी उसे हमेशा याद कौन रखेगा?",
+    "Betrayal forgive karke bhi hamesha yaad kaun rakhega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would win a debate about something they know absolutely nothing about?",
+    "जिस विषय के बारे में कुछ भी न पता हो, उस पर भी बहस कौन जीत जाएगा?",
+    "Jis topic ke baare mein kuch bhi nahi pata, us par bhi debate kaun jeetega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would break their own rules for someone they love?",
+    "किसी पसंदीदा इंसान के लिए अपने ही नियम कौन तोड़ देगा?",
+    "Kisi apne ke liye khud ke rules kaun tod dega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would struggle the most to accept a brutally honest opinion?",
+    "बेहद बेबाक राय स्वीकार करना किसके लिए सबसे मुश्किल होगा?",
+    "Brutally honest opinion accept karna kiske liye sabse difficult hoga?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would choose being right over ending an argument?",
+    "बहस खत्म करने से ज़्यादा सही साबित होने को कौन चुनेगा?",
+    "Argument khatam karne se zyada right prove hona kaun choose karega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would give the best advice and make the exact opposite decision?",
+    "सबसे अच्छी सलाह देकर ठीक उल्टा फैसला कौन लेगा?",
+    "Best advice dekar exact opposite decision kaun lega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would become a completely different person around their crush?",
+    "अपने क्रश के सामने बिल्कुल अलग इंसान कौन बन जाएगा?",
+    "Apne crush ke saamne completely different person kaun ban jayega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would accidentally turn a talking stage into a three-season emotional drama?",
+    "बातचीत के शुरुआती दौर को तीन सीज़न का इमोशनल ड्रामा कौन बना देगा?",
+    "Talking stage ko accidentally three-season emotional drama kaun bana dega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would say \"I'm done with them\" and change their mind the next morning?",
+    "कौन कहेगा कि अब बात खत्म, और अगली सुबह अपना मन बदल लेगा?",
+    "Kaun bolega \"I'm done with them\" aur agli subah mind change kar lega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would develop feelings during a fake-dating movie plot?",
+    "नकली डेटिंग वाली फिल्म की कहानी में सच में फीलिंग्स किसे आ जाएँगी?",
+    "Fake-dating movie plot mein real feelings kise aa jayengi?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would plan their entire future after one good conversation?",
+    "एक अच्छी बातचीत के बाद अपना पूरा भविष्य कौन प्लान कर लेगा?",
+    "Ek achhi conversation ke baad apna entire future kaun plan kar lega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would write the longest paragraph and ultimately send \"okay\"?",
+    "सबसे लंबा पैराग्राफ लिखकर आखिर में सिर्फ ओके कौन भेजेगा?",
+    "Sabse lamba paragraph likhkar end mein sirf \"okay\" kaun bhejega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would make the most complicated decision between love and ambition?",
+    "प्यार और महत्वाकांक्षा के बीच सबसे उलझा हुआ फैसला कौन करेगा?",
+    "Love aur ambition ke beech sabse complicated decision kaun lega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would be the first to fall for their own dating delusions?",
+    "डेटिंग को लेकर अपनी ही कल्पनाओं में सबसे पहले कौन खो जाएगा?",
+    "Apni dating delusions mein sabse pehle kaun kho jayega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would reject their ideal type and fall for the complete opposite?",
+    "अपने आइडियल टाइप को छोड़कर उसके बिल्कुल उलट इंसान को कौन पसंद करेगा?",
+    "Apne ideal type ko reject karke complete opposite ke liye kaun fall karega?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would need a board meeting with the entire friend group before replying to their crush?",
+    "क्रश को जवाब देने से पहले पूरे ग्रुप की मीटिंग किसे चाहिए होगी?",
+    "Crush ko reply karne se pehle poore friend group ki board meeting kise chahiye hogi?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would have the most unpredictable dating history ten years from now?",
+    "दस साल बाद किसकी डेटिंग लाइफ की कहानी सबसे अप्रत्याशित होगी?",
+    "Das saal baad kiski dating history sabse unpredictable hogi?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would be the hardest to defeat in a battle of persuasion?",
+    "अपनी बात मनवाने की प्रतियोगिता में किसे हराना सबसे मुश्किल होगा?",
+    "Persuasion ki battle mein kise harana sabse mushkil hoga?"
+  ],
+  [
+    "friends",
+    5,
+    "Who would question their entire existence after watching a philosophical movie?",
+    "एक दार्शनिक फिल्म देखकर अपने पूरे अस्तित्व पर सवाल कौन उठाएगा?",
+    "Ek philosophical movie dekhkar apni entire existence par question kaun karega?"
+  ]
+];
+const edition=Object.fromEntries(["en","hi","hinglish"].map((lang,j)=>{
+  const cards=editionRows.map(([category,intensity,...texts],i)=>({id:i<41?`edition-${i}`:i<64?`friendship-extra-${i-40}`:`edition-${i-23}`,category,intensity,text:texts[j],type:category==="friends"?"vote":category==="dare"?"dare":"prompt",tags:[category],voting:category==="friends",groupParticipation:false,source:"edition",language:lang}));
+  if(j!==0){
+    const baseFriends=deck.filter(card=>card.category==="friends");
+    const translated=localizedBaseFriends.map((row,i)=>({...baseFriends[i],text:row[2+j],source:"edition",language:lang}));
+    cards.splice(64,0,...translated);
+  }
+  return [lang,cards];
+}));
+function forLanguage(lang="en"){return lang==="en"?[...deck,...edition.en]:(edition[lang]||edition.en).slice()}
+const founderRows=[["love", "Would you rather date someone who understands your jokes or someone who challenges your opinions?", "तुम किसी ऐसे इंसान को डेट करोगे जो तुम्हारे मज़ाक समझे या जो तुम्हारी राय को चुनौती दे?", "Kisi aise person ko date karoge jo jokes samjhe ya opinions challenge kare?"], ["filter", "If your crush and your best friend gave opposite advice, whose reasoning would you trust?", "अगर तुम्हारा क्रश और बेस्ट फ्रेंड उलटी सलाह दें तो किसकी दलील पर भरोसा करोगे?", "Crush aur best friend opposite advice dein toh kiski reasoning trust karoge?"], ["friends", "Who would turn a harmless misunderstanding into a full courtroom debate?", "एक मामूली गलतफहमी को अदालत की बहस कौन बना देगा?", "Harmless misunderstanding ko courtroom debate kaun bana dega?"], ["friends", "Who would be the best at spotting a plot twist in the group chat?", "ग्रुप चैट में कहानी का मोड़ सबसे पहले कौन समझेगा?", "Group chat ka plot twist sabse pehle kaun spot karega?"], ["filter", "Can loyalty to a friend become unfairness to someone else?", "क्या दोस्त के प्रति वफ़ादारी किसी और के साथ अन्याय बन सकती है?", "Kya friend ke liye loyalty kisi aur ke saath unfairness ban sakti hai?"], ["love", "Would you rather have a dramatic love story or a relationship nobody finds interesting except you two?", "तुम नाटकीय प्रेम कहानी चाहोगे या ऐसा रिश्ता जो सिर्फ तुम दोनों को दिलचस्प लगे?", "Dramatic love story chahiye ya relationship jo sirf tum dono ko interesting lage?"], ["chaos", "If your group chat became a fictional museum, what would its main exhibit be?", "अगर ग्रुप चैट काल्पनिक संग्रहालय बन जाए तो मुख्य प्रदर्शनी क्या होगी?", "Group chat fictional museum ban jaye toh main exhibit kya hoga?"], ["deep", "If a friendship could be renewed every year by mutual choice, would that make it stronger?", "अगर दोस्ती हर साल दोनों की मर्ज़ी से नई हो तो क्या वह मज़बूत होगी?", "Friendship har saal mutual choice se renew ho toh stronger hogi?"]];
+function founderExtra(lang="en"){const j=["en","hi","hinglish"].indexOf(lang);return founderRows.map(([category,...texts],i)=>({id:`founder-${i}`,category,intensity:5,text:texts[Math.max(0,j)],type:category==="friends"?"vote":"prompt",tags:[category,"founder"],voting:category==="friends",groupParticipation:false,language:lang}));}
+root.ChaosQuestions={deck,labels,edition,forLanguage,founderExtra};
+})(typeof window==='undefined'?globalThis:window);
+</script><script>/* Independent, local-only game engine. No network claims. */
+(function(root){'use strict';
+const MODES={founder:['love','filter','friends','deep','chaos'],classic:['truth','dare'],love:['love'],filter:['filter'],friends:['friends'],deep:['deep','chaos'],chaos:['truth','dare','love','filter','friends','deep','chaos']};
+class Game {
+ constructor({players,mode='chaos',intensity=5,rounds=12,timer=0,turn='random',deck,random=Math.random}){if(!Array.isArray(players)||players.length<2||players.length>15)throw Error('Add 2–15 players.');this.players=players.map(s=>String(s).trim().slice(0,22));if(this.players.some(s=>!s)||new Set(this.players.map(x=>x.toLowerCase())).size!==players.length)throw Error('Use distinct, non-empty nicknames.');if(!MODES[mode])throw Error('Choose a game mode.');if(![1,2,3,4,5].includes(intensity))throw Error('Choose a valid intensity.');if(!Number.isInteger(rounds)||rounds<1||rounds>100)throw Error('Choose 1–100 rounds.');this.mode=mode;this.intensity=mode==='founder'?5:intensity;this.rounds=rounds;this.timer=timer;this.turn=turn;this.deck=deck;this.random=random;this.used=new Set();this.round=0;this.index=-1;this.prompt=null;this.phase='ready';this.stats={answered:0,dares:0,passed:0,votes:0};this.votes=new Map();this.bag=[];this.direction=1;this.card=null;this.cardCategory=null;}
+ available(cat){return this.deck.filter(q=>MODES[this.mode].includes(q.category)&&(this.mode!=='founder'||q.category!=='deep'||q.tags?.includes('founder'))&&(!cat||q.category===cat)&&q.intensity<=this.intensity&&!this.used.has(q.id));}
+ next(){if(this.phase!=='ready'&&this.phase!=='resolved')throw Error('Finish this round first.');if(this.round>=this.rounds||!this.available().length){this.phase='ended';return false;}this.round++;this.shuffled=false;const previous=this.prompt?.category;this.card=null;this.cardCategory=null;if(this.round%4===0)this.special(previous);if(this.turn==='order')this.index=(this.index+this.direction+this.players.length)%this.players.length;else{if(!this.bag.length){this.bag=this.players.map((_,i)=>i);for(let i=this.bag.length-1;i>0;i--){let j=Math.floor(this.random()*(i+1));[this.bag[i],this.bag[j]]=[this.bag[j],this.bag[i]]}if(this.bag[0]===this.index&&this.bag.length>1)[this.bag[0],this.bag[1]]=[this.bag[1],this.bag[0]]}this.index=this.bag.shift();}this.prompt=null;this.votes.clear();this.phase='choice';return true;}
+ special(previous){const slot=(this.round/4-1)%5;const cats=[...new Set(this.available().map(q=>q.category))];
+  if(slot===0){this.direction*=-1;this.bag.reverse();this.card={name:'Reverse',detail:this.turn==='order'?'Turn order reverses.':'Remaining shuffle order reverses.'};return;}
+  if(slot===2){this.card={name:'Double Trouble',detail:'A willing friend may answer too. No extra turn or penalty.'};return;}
+  if(this.mode==='chaos'&&slot===1&&cats.includes('love')){this.cardCategory='love';this.card={name:'Cupid',detail:'This round draws from Love Life.'};return;}
+  if(this.mode==='chaos'&&(slot===3||slot===4||slot===1)){let choices=slot===3?cats.filter(c=>c!==previous):cats;if(choices.length){this.cardCategory=choices[Math.floor(this.random()*choices.length)];this.card={name:slot===3?'Plot Twist':'Wildcard',detail:'A surprise category: '+this.cardCategory+'.'};return;}}
+  this.card={name:'Blossom Bonus',detail:'Everyone can share a one-word reaction, or pass.'};
+ }
+ draw(cat){if(this.phase!=='choice')throw Error('No question can be drawn now.');let list=this.available(cat||this.cardCategory);if(!list.length)return null;const key='chaos-recent:'+this.mode+':'+this.intensity+':'+(cat||this.cardCategory||'all')+':'+(list[0].language||'en');let recent=[];try{recent=JSON.parse(root.localStorage?.getItem(key)||'[]');if(!Array.isArray(recent))recent=[];}catch{}const fresh=list.filter(q=>!recent.includes(q.id));if(fresh.length)list=fresh;this.prompt=list[Math.floor(this.random()*list.length)];this.used.add(this.prompt.id);try{root.localStorage?.setItem(key,JSON.stringify([...recent.filter(id=>id!==this.prompt.id),this.prompt.id].slice(-12)));}catch{}this.phase='question';return this.prompt;}
+ canShuffle(){return this.phase==='question'&&!this.shuffled&&!this.votes.size&&!!this.prompt&&this.available(this.prompt.category).length>0;}
+ shuffle(){if(!this.canShuffle())return null;const cat=this.prompt.category;this.phase='choice';this.shuffled=true;return this.draw(cat);}
+ vote(voter,target){if(this.phase!=='question'||this.prompt?.type!=='vote'||!Number.isInteger(voter)||voter<0||voter>=this.players.length||this.votes.has(voter)||!(target===null||Number.isInteger(target)&&target>=0&&target<this.players.length))return false;this.votes.set(voter,target);return true;}
+ tally(){if(this.votes.size!==this.players.length||this.players.length<4)return null;const counts=this.players.map(()=>0);for(let target of this.votes.values())if(target!==null)counts[target]++;return counts;}
+ resolve(pass=false){if(this.phase!=='question'&&this.phase!=='choice')return false;if(pass)this.stats.passed++;else if(this.prompt?.type==='dare')this.stats.dares++;else if(this.prompt?.type==='vote')this.stats.votes++;else this.stats.answered++;this.phase='resolved';return true;}
+}
+root.ChaosGame={Game,MODES};
+})(typeof window==='undefined'?globalThis:window);
+</script><script>/* Original procedural WebGL2 scenery. No background photographs or external assets. */
+(function (root) {
+  'use strict';
+  const V={add:(a,b)=>a.map((v,i)=>v+b[i]),sub:(a,b)=>a.map((v,i)=>v-b[i]),mul:(a,s)=>a.map(v=>v*s),dot:(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm(a){return this.mul(a,1/(Math.hypot(...a)||1))}};
+  const radians=d=>d*Math.PI/180;
+  const perspective=(f,a,n,z)=>{let t=1/Math.tan(f/2);return [t/a,0,0,0,0,t,0,0,0,0,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0]};
+  const ortho=(l,r,b,t,n,f)=>[2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1];
+  function look(eye,at){let z=V.norm(V.sub(eye,at)),x=V.norm(V.cross([0,1,0],z)),y=V.cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,eye),-V.dot(y,eye),-V.dot(z,eye),1]}
+  function multiply(a,b){let r=new Array(16).fill(0);for(let c=0;c<4;c++)for(let i=0;i<4;i++)for(let k=0;k<4;k++)r[c*4+i]+=a[k*4+i]*b[c*4+k];return r}
+  function rgb(s){return typeof s==='string'?[parseInt(s.slice(1,3),16)/255,parseInt(s.slice(3,5),16)/255,parseInt(s.slice(5,7),16)/255]:s}
+  const tint=(c,k)=>rgb(c).map(v=>Math.min(1,v*k));
+  let seed=98421; function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296} const range=(a,b)=>a+(b-a)*rand(); const pick=a=>a[Math.floor(rand()*a.length)];
+  class Mesh {
+    constructor(){this.data=[]}
+    tri(a,b,c,col,emit=0,n=null){n=n||V.norm(V.cross(V.sub(b,a),V.sub(c,a)));let color=rgb(col);for(let p of [a,b,c])this.data.push(...p,...n,...color,emit)}
+    quad(a,b,c,d,col,emit=0,n=null){this.tri(a,b,c,col,emit,n);this.tri(a,c,d,col,emit,n)}
+    box(x,y,z,w,h,d,col,emit=0){let a=[x-w/2,y-h/2,z-d/2],b=[x+w/2,y-h/2,z-d/2],c=[x+w/2,y+h/2,z-d/2],e=[x-w/2,y+h/2,z-d/2],f=[x-w/2,y-h/2,z+d/2],g=[x+w/2,y-h/2,z+d/2],i=[x+w/2,y+h/2,z+d/2],j=[x-w/2,y+h/2,z+d/2];this.quad(b,a,e,c,tint(col,.87),emit);this.quad(f,g,i,j,col,emit);this.quad(a,f,j,e,tint(col,.9),emit);this.quad(g,b,c,i,tint(col,.95),emit);this.quad(e,j,i,c,tint(col,1.06),emit);this.quad(a,b,g,f,tint(col,.72),emit)}
+    tube(a,b,r1,r2,col,sides=8){let axis=V.norm(V.sub(b,a)),u=V.norm(V.cross(Math.abs(axis[1])>.9?[1,0,0]:[0,1,0],axis)),v=V.cross(axis,u);for(let i=0;i<sides;i++){let t=i*2*Math.PI/sides,q=(i+1)*2*Math.PI/sides,p=V.add(V.mul(u,Math.cos(t)),V.mul(v,Math.sin(t))),p2=V.add(V.mul(u,Math.cos(q)),V.mul(v,Math.sin(q)));this.quad(V.add(a,V.mul(p,r1)),V.add(a,V.mul(p2,r1)),V.add(b,V.mul(p2,r2)),V.add(b,V.mul(p,r2)),tint(col,range(.84,1.13)));}}
+    ball(x,y,z,rx,ry,rz,col,rows=5,cols=8,emit=0){const p=(i,j)=>{let t=Math.PI*i/rows,q=2*Math.PI*j/cols;return [x+Math.sin(t)*Math.cos(q)*rx,y+Math.cos(t)*ry,z+Math.sin(t)*Math.sin(q)*rz]};for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){let a=p(i,j),b=p(i+1,j),c=p(i+1,j+1),d=p(i,j+1),shade=tint(col,range(.91,1.09));if(i!==rows-1)this.tri(a,c,b,shade,emit);if(i!==0)this.tri(a,d,c,shade,emit)}}
+    ground(x,z,w,d,c,y=0){this.quad([x-w/2,y,z+d/2],[x+w/2,y,z+d/2],[x+w/2,y,z-d/2],[x-w/2,y,z-d/2],c,0,[0,1,0])}
+  }
+  function sakura(m,x,z,s=1){let at=(a,b,c)=>[x+a*s,b*s,z+c*s],wood='#41303c';const trunk=[at(0,0,0),at(-.15,1.4,.08),at(.19,2.8,-.12),at(.09,4.15,.2),at(-.21,5.1,.16)];for(let i=0;i<4;i++)m.tube(trunk[i],trunk[i+1],(.36-i*.065)*s,(.30-i*.065)*s,wood,9);for(let j=0;j<7;j++){let a=j*2*Math.PI/7+range(-.22,.22),dx=Math.cos(a),dz=Math.sin(a),start=trunk[j%2+2],mid=at(dx*1.3,4.15+range(-.3,.8),dz*1.3),end=at(dx*2.55,4.8+range(-.45,.7),dz*2.55);m.tube(start,mid,.17*s,.11*s,wood);m.tube(mid,end,.11*s,.045*s,wood,6);for(let k=0;k<3;k++){let a2=a+(k-1)*.62,tip=V.add(end,[Math.cos(a2)*.9*s,range(.1,.95)*s,Math.sin(a2)*.9*s]);m.tube(end,tip,.06*s,.015*s,wood,5);canopy(tip,range(.84,1.20)*s)}}canopy(at(0,5.6,0),1.65*s);canopy(at(.9,5.8,.5),1.25*s);for(let i=0;i<5;i++){let a=i*1.256;m.tube(at(0,.27,0),at(Math.cos(a)*.65,.025,Math.sin(a)*.65),.15*s,.035*s,wood,6)}
+    function canopy(p,r){const colors=['#e88cae','#ffc0d1','#f7a5bd','#bc668c','#ffe1df','#d47d9e'];for(let i=0;i<14;i++){let q=V.add(p,[range(-.84,.84)*r,range(-.44,.53)*r,range(-.84,.84)*r]);m.ball(...q,r*range(.20,.38),r*range(.17,.32),r*range(.20,.42),pick(colors),4,7);for(let k=0;k<8;k++){let a=range(0,Math.PI*2),b=range(-.65,.8),rr=range(.24,.46)*r,center=V.add(q,[Math.cos(a)*rr,b*r,Math.sin(a)*rr]),size=range(.045,.115)*s; // visible tiny blossom facets
+      let right=[Math.sin(a)*size,0,-Math.cos(a)*size],up=[0,size,0];let co=pick(colors);for(let l=0;l<5;l++){let q=l*6.283/5;let v=V.add(V.mul(right,Math.cos(q)),V.mul(up,Math.sin(q))),w=V.add(V.mul(right,-Math.sin(q)*.42),V.mul(up,Math.cos(q)*.42));m.quad(center,V.add(V.add(center,v),w),V.add(center,V.mul(v,1.25)),V.sub(V.add(center,v),w),co,.08,[Math.cos(a),.3,Math.sin(a)]);}}}
+    }
+  }
+  function house(m,x,z,w,d,h,side,variant=0){const wall=variant%2?'#d8b79e':'#e9cbb3',wood=variant%2?'#59464c':'#72504b',roof=variant%2?'#465b69':'#46505e';let base=.15; m.box(x,base+h/2,z,w,h,d,wall);m.box(x,.22,z,w+.22,.3,d+.22,'#8d8586');let e=h+base+.05,rise=1.30;const X=x-w/2-.38,R=x+w/2+.38,F=z+d/2+.48,B=z-d/2-.48;
+    // Tiled gabled roof, ridge along z; separate rows and raised tile ridges.
+    m.quad([X,e,F],[x,e+rise,F],[x,e+rise,B],[X,e,B],roof);m.quad([x,e+rise,F],[R,e,F],[R,e,B],[x,e+rise,B],roof);m.tri([X,e,F],[R,e,F],[x,e+rise,F],wood);m.tri([R,e,B],[X,e,B],[x,e+rise,B],wood);
+    for(let zz=B;zz<F;zz+=.30){for(let sign of [-1,1]){let outer=x+sign*(w/2+.4);m.tube([x,e+rise+.045,zz],[outer,e+.045,zz],.046,.055,tint(roof,range(1.02,1.25)),5)}}
+    for(let k=0;k<5;k++){let t=k/5;for(let sign of [-1,1]){let xx=x+sign*(w/2+.38)*t,yy=e+rise*(1-t)+.038;m.tube([xx,yy,B],[xx,yy,F],.033,.033,'#34434e',5)}}m.tube([x,e+rise+.09,B-.09],[x,e+rise+.09,F+.09],.12,.12,'#34404b',8);
+    for(let xx of [x-w/2+.15,x+w/2-.15])for(let zz of [z-d/2+.13,z+d/2-.13])m.box(xx,h/2+.15,zz,.16,h,.16,wood);
+    let fx=x+side*(w/2+.035);function panel(y,zz,hh,ww,c,depth=.07,em=0){m.box(fx+side*(depth/2),y,zz,depth,hh,ww,c,em)}
+    panel(.52,z,.13,d,wood);panel(h-.07,z,.17,d,wood);for(let zz=z-d/2+.24;zz<z+d/2;zz+=1.04)panel(h/2,zz,h,.095,wood);
+    for(let zz of [z-d*.26,z+d*.26]){panel(h*.58,zz,1.35,1.50,wood,.12);panel(h*.58,zz,1.13,1.27,variant%3?'#a6bdbe':'#f9cc87',.16,variant%3?.05:.32);for(let k=-2;k<=2;k++)panel(h*.58,zz+k*.24,1.15,.035,wood,.20);for(let k=-1;k<=1;k++)panel(h*.58+k*.35,zz,.038,1.30,wood,.20);panel(h*.58-.70,zz,.10,1.62,wood,.26)}
+    // Street-facing awning, doors, lattice and low foundation.
+    let dz=z+.05;panel(1.12,dz,2.05,.90,'#51454a',.19);panel(1.18,dz,1.61,.69,'#b38b69',.22);for(let k=-2;k<=2;k++)panel(1.18,dz+k*.13,1.66,.035,wood,.26);panel(.89,dz+.25,.07,.08,'#e7bc83',.29);
+    let ax=fx+side*.48,ay=h*.82;m.quad([fx,ay,z-d/2],[ax,ay-.23,z-d/2],[ax,ay-.23,z+d/2],[fx,ay,z+d/2],roof);for(let zz=z-d/2;zz<=z+d/2;zz+=.28)m.tube([fx,ay+.035,zz],[ax,ay-.19,zz],.032,.032,'#68727b',5);
+    for(let k=0;k<Math.floor(d/.20);k++)panel(.37,z-d/2+.1+k*.2,.33,.018,'#695d59');
+    // Front facade detail, visible along the street.
+    let fz=z+d/2+.035;for(let xx of [x-w*.30,x+w*.30]){m.box(xx,h*.62,fz,1.2,1.1,.10,wood);m.box(xx,h*.62,fz+.06,1.0,.91,.05,'#c3d0c7');for(let i=-1;i<=1;i++)m.box(xx+i*.28,h*.62,fz+.10,.035,.92,.05,wood);m.box(xx,h*.62,fz+.10,1.05,.04,.05,wood)}
+  }
+  function vending(m,x,z,blue=false){m.box(x,1.13,z,1.34,2.26,.83,blue?'#287b8d':'#b94859');m.box(x,1.12,z+.43,1.20,2.12,.11,blue?'#65bac4':'#e36c77');m.box(x,1.52,z+.51,1.05,1.12,.09,'#453e50');m.box(x,1.54,z+.57,.96,1.02,.045,'#e5ecda',.52);let colors=['#da6959','#f4bc59','#7bba9d','#85a8d0','#f6e1bb','#c77a9f'];for(let row=0;row<3;row++){for(let j=0;j<6;j++){let px=x-.39+j*.155,py=1.86-row*.29;m.box(px,py,z+.605,.096,.18,.05,colors[(j+row*2)%6],.13);m.box(px,py+.101,z+.61,.061,.028,.05,'#f4e1c4',.18);m.box(px,py-.105,z+.63,.10,.031,.035,'#56616a');}m.box(x,1.72-row*.29,z+.63,.96,.025,.06,'#79828a')}
+    m.box(x,2.10,z+.505,.99,.17,.09,'#fff0d5',.8);for(let j=0;j<4;j++)m.box(x-.27+j*.18,2.10,z+.56,.10,.043,.025,'#bd5366',.25);m.box(x+.33,.82,z+.52,.24,.28,.10,'#493f50');m.box(x+.33,.88,z+.58,.14,.065,.02,'#b9e6b3',.7);m.box(x+.33,.75,z+.58,.11,.025,.02,'#a1a4a2');m.box(x-.16,.40,z+.52,.61,.24,.10,'#493f50');m.box(x-.16,.45,z+.58,.50,.035,.035,'#95818a');m.box(x,.08,z,1.44,.15,.93,'#554c56');}
+  function lantern(m,x,y,z){m.tube([x,0,z],[x,y,z],.065,.055,'#5d4e50',7);m.box(x,y,z,.42,.10,.42,'#55454b');m.box(x,y-.28,z,.31,.46,.31,'#ffd29a',.75);for(let dx of [-.16,.16])for(let dz of [-.16,.16])m.box(x+dx,y-.28,z+dz,.035,.48,.035,'#704b46');m.box(x,y-.54,z,.38,.085,.38,'#65484b');m.box(x,y-.01,z,.52,.055,.52,'#594b50')}
+  function pole(m,x,z){m.tube([x,0,z],[x,7.6,z],.13,.095,'#777575',8);m.box(x,7.05,z,2.0,.12,.12,'#69666a');for(let i=-1;i<=1;i++)m.tube([x+i*.8,7.08,z],[x+i*.8,7.28,z],.055,.055,'#c4c8bc',6);}
+  function wire(m,a,b){let p=a;for(let i=1;i<=20;i++){let t=i/20,q=a.map((v,k)=>v+(b[k]-v)*t);q[1]-=Math.sin(t*Math.PI)*.75;m.tube(p,q,.018,.018,'#514c58',4);p=q}}
+  function mountain(m,x,z,w,h){let layers=12,segments=40;const pt=(i,j)=>{let t=i/layers,a=j*2*Math.PI/segments,rad=(1-t)**.78;let jag=1+.08*Math.sin(a*7+.8)+.045*Math.cos(a*13+t*5);return [x+Math.cos(a)*w*rad*jag,h*t+Math.sin(a*8)*1.3*rad,z+Math.sin(a)*w*.50*rad*jag]};for(let i=0;i<layers;i++)for(let j=0;j<segments;j++){let c=i>7+(Math.sin(j*1.6)+1)*.7?'#eaf0ef':pick(['#8faaba','#91aebe','#9bb5c5','#859fb5']);m.quad(pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j),c,0,[0,.7,.7]);}}
+  function world(arena='street'){seed=98421;if(arena==='temple')return temple();if(arena==='riverside')return riverside();if(arena==='twilight')return twilight();if(arena==='festival')return festival();if(arena==='courtyard')return courtyard();let m=new Mesh();m.ground(0,-45,240,220,'#b9c4a3',-.08);m.ground(0,-24,7.8,110,arena==='village'?'#c6b4a2':'#48566a',.002);for(let side of [-1,1]){m.ground(side*4.46,-24,1.18,110,'#c9b8ae',.035);m.box(side*3.97,.06,-24,.15,.12,110,'#e0c9bb');for(let z=-65;z<22;z+=.82)m.box(side*4.47,.042,z,1.02,.016,.025,'#a89691');m.ground(side*7.4,-24,4.7,110,'#b8b99c',.01);}
+    for(let i=0;i<650;i++){let z=range(-63,20),x=range(-3.75,3.75),s=range(.025,.14);m.ground(x,z,s,range(.02,.10),tint('#a4a1a4',range(.91,1.07)),.009)}
+    for(let z=-60;z<22;z+=7.2){m.ground(0,z,.10,2.2,'#ddd2c5',.014)}
+    for(let i=0;i<9;i++){let z=10-i*9.2;house(m,-8.3,z,6.0,7.1,3.5+(i%3)*.43,1,i);if(i!==1)house(m,9.0,z-3.0,6.6,7.0,3.6+(i%2)*.55,-1,i+1);}
+    // Foreground shop and vending machines are modeled, not images.
+    if(arena==='street'){vending(m,4.80,3.4,true);vending(m,6.25,3.4);m.box(5.52,2.46,3.1,3.25,.16,1.42,'#405c69');m.box(5.52,2.47,3.85,3.24,.19,.1,'#ffcf9d',.4);vending(m,-4.95,5.0);vending(m,-6.45,5.0,true);}m.box(-5.70,2.45,4.95,3.0,.16,1.40,'#654d52');m.box(-5.70,2.44,5.66,3.0,.19,.11,'#f3c9aa');
+    sakura(m,4.9,1.0,1.28);sakura(m,-4.8,5.5,1.08);sakura(m,-4.65,-8.5,1.02);sakura(m,5.0,-17,1.03);sakura(m,-5.1,-29,.91);sakura(m,4.9,-41,.78);sakura(m,-5.0,-53,.74);
+    for(let side of [-1,1])for(let z=12;z>-56;z-=12){lantern(m,side*4.25,2.35,z);}
+    let poles=[5,-8,-21,-34,-47,-60];for(let z of poles)pole(m,-5.1,z);for(let i=0;i<poles.length-1;i++)for(let k=-1;k<=1;k++)wire(m,[-5.1+k*.8,7.23,poles[i]],[-5.1+k*.8,7.23,poles[i+1]]);
+    for(let i=0;i<1700;i++){let x=range(-7,7),z=range(-62,17);if(Math.abs(x)<1.5&&rand()<.72)continue;let s=range(.025,.105),a=range(0,6.28),y=Math.abs(x)>3.9&&Math.abs(x)<5?.052:.017,dx=Math.cos(a)*s,dz=Math.sin(a)*s;m.quad([x-dx,y,z-dz],[x-dz,y,z+dx],[x+dx,y,z+dz],[x+dz,y,z-dx],pick(['#e5a2b5','#f5b8c7','#fbd0d6','#eaa5bc']),.05,[0,1,0]);}
+    for(let i=0;i<160;i++){let x=pick([-1,1])*range(5.2,19),z=range(-72,14);m.ball(x,.20,z,range(.22,.6),range(.18,.5),range(.22,.6),pick(['#879b79','#98a980','#a7b18a']),3,6)}
+    mountain(m,3,-90,41,arena==='village'?40:31);mountain(m,-50,-125,39,20);mountain(m,58,-145,45,25);
+    return m;
+  }
+  function torii(m,x,z,s=1){const red='#c74438',black='#342a36';for(let a of [-1,1]){m.tube([x+a*1.65*s,0,z],[x+a*1.45*s,4.8*s,z],.26*s,.20*s,red,12);m.box(x+a*1.65*s,.35*s,z,.65*s,.7*s,.65*s,black);}m.box(x,3.55*s,z,4.45*s,.29*s,.38*s,red);m.box(x,4.65*s,z,4.6*s,.36*s,.56*s,red);for(let i=-10;i<10;i++){let a=i/10,b=(i+1)/10;const y=t=>4.98*s+Math.pow(Math.abs(t),3)*.28*s;m.tube([x+a*2.65*s,y(a),z],[x+b*2.65*s,y(b),z],.18*s,.18*s,black,5);}m.box(x,4.08*s,z,.65*s,.68*s,.24*s,'#6d3f36');m.box(x,4.08*s,z+.14*s,.45*s,.49*s,.06*s,'#d6ab67');}
+  function bench(m,x,z){for(let dx of [-.8,.8])m.box(x+dx,.27,z,.16,.54,.42,'#554149');for(let i=0;i<4;i++)m.box(x,.58,z-.24+i*.16,2.0,.11,.14,'#966d53');for(let i=0;i<3;i++)m.box(x,.82+i*.16,z-.34,2,.12,.1,'#9a7459');}
+  function gravel(m,x,z,w,d,n=1200){m.ground(x,z,w,d,'#c5b6a5',.01);for(let i=0;i<n;i++){let a=x+range(-w/2,w/2),b=z+range(-d/2,d/2);m.ground(a,b,range(.03,.14),range(.03,.12),pick(['#a69791','#e1c8b2','#e3b0bc','#c4a69c']),.017);}}
+  function courtyard(){let m=new Mesh();m.ground(0,-40,200,160,'#819477',-.05);gravel(m,0,-6,21,38);sakura(m,0,-9,1.55);for(let x of [-8,8]){sakura(m,x,-2,.95);sakura(m,x,-20,1.05);for(let z of [-18,-8,2]){lantern(m,x*.72,2.3,z);bench(m,x*.72,z-2);}}for(let x of [-13,13])for(let z of [-25,-14,0])house(m,x,z,6.2,9,3.7,x<0?1:-1,1);torii(m,0,-27,1.4);mountain(m,5,-84,35,31);for(let i=0;i<400;i++){let x=range(-9,9),z=range(-24,8);m.ground(x,z,range(.04,.12),range(.04,.12),pick(['#efa7ba','#ffd6dc','#d78ca7']),.026)}return m;}
+  function temple(){let m=new Mesh();m.ground(0,-35,200,150,'#a1974a',-.04);gravel(m,0,-13,4.4,38,550); // pond, golden grass and real geometry shrine
+    let waterY=.015;for(let i=0;i<64;i++){let a=i*Math.PI/32,b=(i+1)*Math.PI/32;let p=[Math.cos(a)*7.2,waterY,2+Math.sin(a)*4.2],q=[Math.cos(b)*7.2,waterY,2+Math.sin(b)*4.2];m.tri([0,waterY,2],p,q,'#b66a70',-1,[0,1,0]);m.ball(p[0],.13,p[2],range(.28,.55),range(.15,.38),range(.25,.52),pick(['#594b4f','#81706b','#9c8174']),3,6)}
+    for(let i=0;i<2300;i++){let x=range(-30,30),z=range(-40,14);if((x/7.6)**2+((z-2)/4.7)**2<1||Math.abs(x)<2.5)continue;let h=range(.13,.52),c=pick(['#efbd59','#ca923a','#d5a148','#f3ca76','#85733b']);m.tri([x-.04,0,z],[x+.04,0,z],[x+range(-.12,.12),h,z+.04],c);m.tri([x,0,z-.04],[x,0,z+.04],[x+.04,h*.85,z],c);}
+    torii(m,-1.8,-9,1.55);torii(m,-1.8,-22,.9);let x=8,z=-17;m.box(x,.42,z,10,.84,8,'#83756d');for(let i=0;i<6;i++)m.box(x,.08+i*.12,z+4.2-i*.45,4,.16,1.3,'#a58c79');house(m,x,z,8.3,6.5,3.9,-1,1); // tiered shrine roof
+    for(let i=0;i<2;i++){let y=4.1+i*2.0,w=5.9-i*1.65,d=4.7-i*1.15;m.box(x,y+.75,z,w,1.5,d,'#765040');for(let a of [-1,1]){m.quad([x-w*.72,y+.05,z+a*d*.75],[x+w*.72,y+.05,z+a*d*.75],[x+w*.43,y+1.8,z],[x-w*.43,y+1.8,z],'#3e4051');for(let k=-w*.65;k<w*.65;k+=.25)m.tube([x+k,y+.11,z+a*d*.73],[x+k*.62,y+1.8,z],.055,.05,'#545365',5)}m.tube([x-w*.46,y+1.84,z],[x+w*.46,y+1.84,z],.16,.16,'#332c39',8)}
+    sakura(m,-9,-2,1.30);sakura(m,9,4,1.15);sakura(m,-12,-15,.9);sakura(m,14,-23,1.05);for(let a of [-1,1])for(let z of [-25,-15,-6])lantern(m,a*3.1,2.2,z);mountain(m,3,-95,50,34);mountain(m,-42,-105,40,20);return m;}
+  // Separate spatial layouts, all original procedural geometry.
+  function meadow(m,x,z,w,d,n){for(let i=0;i<n;i++){let px=x+range(-w/2,w/2),pz=z+range(-d/2,d/2),h=range(.10,.38),c=pick(['#536a51','#72875a','#9aab6a','#b4ad68','#d4bd80']);for(let j=0;j<3;j++){let a=range(0,6.28),dx=Math.cos(a)*.055,dz=Math.sin(a)*.055;m.tri([px-dx,-.075,pz-dz],[px+dx,-.075,pz+dz],[px+range(-.14,.14),h,pz+range(-.14,.14)],c);}if(i%19===0){m.tube([px,-.05,pz],[px,h,pz],.015,.01,'#647a4c',3);m.ball(px,h,pz,.075,.045,.075,pick(['#f8c9d2','#f1dca6','#d9b0d8']),3,5,.12);}}}
+  function riverside(){let m=new Mesh();m.ground(0,-42,210,180,'#8f9b68',-.10);m.ground(-7,-23,11,105,'#777968',.004);m.quad([-1.5,.021,23],[10.5,.021,23],[10.5,.021,-80],[-1.5,.021,-80],'#ac777f',-1,[0,1,0]);gravel(m,-4,-19,3.5,84,800);for(let i=0;i<230;i++){let z=range(-60,20),x=pick([-1.8,10.8])+range(-.34,.34);m.ball(x,.06,z,range(.18,.48),range(.09,.26),range(.2,.44),pick(['#5e5e65','#927c73','#a99a86']),3,5)}for(let z of [5,-11,-28,-45]){sakura(m,-9,z,1.05);sakura(m,13,z,.95);lantern(m,-6.5,2.3,z-4);bench(m,-6.6,z+3)}for(let i=0;i<23;i++){let x=-2+i*.58,y=.75+Math.sin(i*Math.PI/22)*1.6;m.box(x,y,-9, .62,.18,3.0,'#9b5b45');for(let dz of [-1.55,1.55]){m.box(x,y+.75,-9+dz,.18,1.25,.15,'#9e423e');if(i<22)m.tube([x,y+1.25,-9+dz],[x+.58,.75+Math.sin((i+1)*Math.PI/22)*1.6+1.25,-9+dz],.09,.09,'#c75c4b',6)}}meadow(m,16,-24,9,80,2400);meadow(m,-15,-24,9,80,1700);for(let z of [-12,-28,-44]){sakura(m,19,z,.78);m.ball(12.1,.24,z,1.0,.42,.75,'#677c55',4,7)}torii(m,-4,-37,.85);mountain(m,4,-100,45,27);mountain(m,-48,-130,48,19);return m}
+  function twilight(){let m=new Mesh();m.ground(0,-40,180,160,'#666f77',-.08);m.ground(0,-15,8.6,86,'#303d52',.01);for(let x of [-5.4,5.4]){m.ground(x,-15,2.0,86,'#968681',.03);m.box(x*.81,.08,-15,.16,.15,86,'#b3a3a2');for(let z=-45;z<22;z+=.95)m.ground(x,z,1.8,.035,'#60545b',.041);for(let z of [4,-9,-23,-37]){house(m,x*1.77,z,6.4,9,3.8,x<0?1:-1,0);pole(m,x*.91,z-5);lantern(m,x,2.65,z+5);if(z!==-23)sakura(m,x*1.18,z-6,.85)}}for(let i=0;i<4;i++){vending(m,-6.4-i*1.43,3,i%2===0);vending(m,5.3+i*1.43,-6,i%2===1)}for(let i=0;i<32;i++){let z=range(-35,12);m.ground(range(-3.8,3.8),z,.22,.55,'#8d8790',.022)}for(let x of [-4.9,4.9])for(let z of [4,-9,-23])wire(m,[x,7.25,z],[x,7.25,z-14]);mountain(m,0,-90,36,22);return m}
+  function festival(){let m=new Mesh();m.ground(0,-35,180,150,'#495c50',-.06);gravel(m,0,-8,17,45,1000);for(let z of [5,-9,-23]){sakura(m,-10,z,1.05);sakura(m,10,z,1.1);for(let x of [-6,6]){lantern(m,x,2.7,z+2);bench(m,x,z-2);}}for(let z of [-16,-30])torii(m,0,z,1.2);for(let x of [-12,12])for(let z of [-1,-16,-30])house(m,x,z,5.6,8,3.4,x<0?1:-1,0);for(let z of [0,-10,-20]){for(let x of [-7,7])m.tube([x,0,z],[x,5,z],.10,.09,'#634747',7);for(let i=0;i<11;i++){let x=-7+i*1.4,y=5-Math.sin(i*Math.PI/10)*.9;m.ball(x,y-.36,z,.25,.37,.24,pick(['#ffb580','#ffc996','#f08081']),5,8,.95);m.box(x,y-.01,z,.23,.08,.23,'#5c4050');if(i<10)m.tube([x,y,z],[x+1.4,5-Math.sin((i+1)*Math.PI/10)*.9,z],.017,.017,'#514451',4)}}mountain(m,0,-95,45,29);return m}
+  const vertex=`#version 300 es\nprecision highp float; layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec3 c;layout(location=3) in float e;uniform mat4 vp,lightVP;out vec3 normal,color,pos;out float em;out vec4 shadowPos;void main(){pos=p;normal=n;color=c;em=e;shadowPos=lightVP*vec4(p,1.);gl_Position=vp*vec4(p,1.);}`;
+  const fragment=`#version 300 es\nprecision highp float;in vec3 normal,color,pos;in float em;in vec4 shadowPos;uniform sampler2D shadowMap;uniform vec3 eye,sun,fogColor,lightColor;uniform float shadows,shadowStep,time;out vec4 frag;void main(){vec3 N=normalize(normal);float nd=max(dot(N,sun),0.);vec3 s=shadowPos.xyz/shadowPos.w*.5+.5;float shade=1.;if(shadows>.5&&s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.&&s.z>0.&&s.z<1.){float bias=max(.0009,.003*(1.-nd));float hit=0.;for(int x=-1;x<=1;x++){for(int y=-1;y<=1;y++){hit+=s.z-bias>texture(shadowMap,s.xy+vec2(float(x),float(y))*shadowStep).r?1.:0.;}}shade=1.-hit/9.*.48;}vec3 ambient=mix(vec3(.34,.39,.56),vec3(.63,.67,.79),N.y*.5+.5);float grain=fract(sin(dot(floor(pos*25.),vec3(12.9898,78.233,41.21)))*43758.5453);float bands=mix(nd,floor(nd*8.+.5)/8.,.35);vec3 lit=color*(ambient+bands*shade*lightColor*.69)*(.94+grain*.12);float night=1.-smoothstep(.25,.55,fogColor.r);lit*=1.-night*.52;lit=mix(lit,color*1.22,clamp(em,0.,1.));if(em<-.5){vec3 view=normalize(eye-pos);float w1=sin(pos.x*2.8+pos.z*.9+time*.65);float w2=sin(pos.z*3.4-pos.x*.7-time*.9);vec3 waveN=normalize(vec3(.055*w1,1.,.075*w2));float fres=.08+.84*pow(1.-max(0.,dot(view,waveN)),4.);vec3 reflected=reflect(-view,waveN);vec3 sky=mix(fogColor,vec3(.32,.48,.67),smoothstep(0.,.85,reflected.y));float streak=sin(pos.z*13.+w1*2.+time*.4)*sin(pos.x*1.7+w2);float glint=pow(max(0.,dot(reflect(-sun,waveN),view)),70.);lit=mix(vec3(.055,.19,.23),sky,fres)+glint*lightColor*.85+max(0.,streak-.86)*.12; }float d=length(eye-pos);float fog=1.-exp(-d*d*.000039);frag=vec4(mix(lit,fogColor,fog*.72),1.);}`;
+  const depthV=`#version 300 es\nlayout(location=0) in vec3 p;uniform mat4 vp;void main(){gl_Position=vp*vec4(p,1.);}`;
+  const depthF=`#version 300 es\nprecision highp float;void main(){}`;
+  const skyV=`#version 300 es\nconst vec2 P[3]=vec2[3](vec2(-1.,-1.),vec2(3.,-1.),vec2(-1.,3.));out vec2 uv;void main(){gl_Position=vec4(P[gl_VertexID],.9999,1.);uv=P[gl_VertexID]*.5+.5;}`;
+  const skyF=`#version 300 es\nprecision highp float;in vec2 uv;uniform vec3 horizon,zenith;uniform float time;out vec4 f;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),v=fract(p);v=v*v*(3.-2.*v);return mix(mix(hash(i),hash(i+vec2(1,0)),v.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),v.x),v.y);}void main(){vec3 c=mix(horizon,zenith,smoothstep(.05,1.,uv.y));vec2 p=uv*vec2(11.,17.)+vec2(time*.012,0);float n=noise(p)*.54+noise(p*2.)*.25+noise(p*4.)*.13+noise(p*8.)*.08;float cl=smoothstep(.49,.64,n)*smoothstep(.18,.34,uv.y)*(1.-smoothstep(.91,1.,uv.y));vec2 d=(uv-vec2(.63,.52))*vec2(1.7,1.);float disk=1.-smoothstep(.082,.087,length(d));float warm=smoothstep(.05,.42,horizon.r-horizon.b);c+=vec3(.19,.075,.025)*exp(-length(d)*5.)*warm;float night=1.-smoothstep(.2,.42,zenith.r);c=mix(c,vec3(1.,.82,.52),disk*warm);vec2 moon=(uv-vec2(.72,.74))*vec2(1.7,1.);c=mix(c,vec3(.88,.93,1.),(1.-smoothstep(.038,.041,length(moon)))*night);float stars=step(.996,hash(floor(uv*vec2(260.,150.))))*smoothstep(.40,.66,uv.y);c+=stars*night*.55;f=vec4(mix(c,mix(vec3(1.,.96,.92),vec3(1.,.76,.68),warm),cl*.72*(1.-night*.82)),1.);}`;
+  function program(gl,vs,fs){let p=gl.createProgram();for(let [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);gl.deleteShader(s)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
+  const presets={low:{dpr:1,shadow:0,particles:55},medium:{dpr:1.25,shadow:1024,particles:115},high:{dpr:1.65,shadow:1536,particles:190},ultra:{dpr:2.25,shadow:2048,particles:300}};
+  const themes={day:{horizon:'#c5e3e8',zenith:'#55b4df',sun:[-.65,.84,.38],light:'#fff0d5'},sunset:{horizon:'#ffc19b',zenith:'#9b719f',sun:[-.92,.43,.30],light:'#ffb47f'},twilight:{horizon:'#baacc5',zenith:'#576a99',sun:[-.7,.55,.4],light:'#d5c2e7'},night:{horizon:'#485479',zenith:'#121d3b',sun:[-.42,.78,.34],light:'#8fa8d9'}};
+  class Scene {
+    constructor(canvas,{quality='high',reduced=false}={}){this.canvas=canvas;this.gl=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!this.gl)throw Error('WebGL 2 unavailable');let g=this.gl;this.main=program(g,vertex,fragment);this.depth=program(g,depthV,depthF);this.sky=program(g,skyV,skyF);this.uniforms=new Map();this.arena='street';this.static=this.buffer(world().data,g.STATIC_DRAW);this.people=this.buffer([],g.DYNAMIC_DRAW);this.players=[];this.selected=-1;this.focusX=0;this.petal=this.buffer([],g.DYNAMIC_DRAW);this.empty=g.createVertexArray();this.dummy=g.createTexture();g.bindTexture(g.TEXTURE_2D,this.dummy);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);this.pointer=[0,0];this.smooth=[0,0];this.cameraMix=0;this.targetMix=0;this.reduced=reduced;this.theme='day';this.quality=quality;this.particles=[];for(let i=0;i<300;i++)this.particles.push(this.newPetal(true));this.onPointer=e=>{this.pointer=[(e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2]};this.onResize=()=>this.resize();this.onVisibility=()=>{if(!document.hidden&&!this.raf){this.last=performance.now();this.raf=requestAnimationFrame(this.frame)}};window.addEventListener('pointermove',this.onPointer);window.addEventListener('resize',this.onResize);document.addEventListener('visibilitychange',this.onVisibility);this.lost=e=>{e.preventDefault();this.stop();root.dispatchEvent(new Event('chaos-webgl-lost'))};canvas.addEventListener('webglcontextlost',this.lost);this.setQuality(quality);this.frame=this.frame.bind(this);this.last=performance.now();this.raf=requestAnimationFrame(this.frame);}
+    buffer(data,usage){let g=this.gl,vao=g.createVertexArray(),buf=g.createBuffer();g.bindVertexArray(vao);g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array(data),usage);for(let [loc,size,offset] of [[0,3,0],[1,3,12],[2,3,24],[3,1,36]]){g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,size,g.FLOAT,false,40,offset)}g.bindVertexArray(null);return {vao,buf,count:data.length/10}}
+    u(p,name){let k=this.uniforms.get(p);if(!k){k=new Map();this.uniforms.set(p,k)}if(!k.has(name))k.set(name,this.gl.getUniformLocation(p,name));return k.get(name)}
+    matrix(p,n,m){this.gl.uniformMatrix4fv(this.u(p,n),false,m)} vec(p,n,v){this.gl.uniform3fv(this.u(p,n),v)} float(p,n,v){this.gl.uniform1f(this.u(p,n),v)}
+    resize(){let q=presets[this.quality],ratio=Math.min(devicePixelRatio||1,q.dpr);this.canvas.width=Math.max(1,Math.round(this.canvas.clientWidth*ratio));this.canvas.height=Math.max(1,Math.round(this.canvas.clientHeight*ratio));}
+    setQuality(q){if(!presets[q])return;this.quality=q;this.resize();let g=this.gl;if(this.shadow){g.deleteFramebuffer(this.shadow.fbo);g.deleteTexture(this.shadow.tex);this.shadow=null}let s=presets[q].shadow;if(s){let tex=g.createTexture();g.bindTexture(g.TEXTURE_2D,tex);g.texImage2D(g.TEXTURE_2D,0,g.DEPTH_COMPONENT24,s,s,0,g.DEPTH_COMPONENT,g.UNSIGNED_INT,null);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);let fbo=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fbo);g.framebufferTexture2D(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.TEXTURE_2D,tex,0);g.drawBuffers([g.NONE]);g.readBuffer(g.NONE);if(g.checkFramebufferStatus(g.FRAMEBUFFER)===g.FRAMEBUFFER_COMPLETE)this.shadow={fbo,tex,s};else{g.deleteFramebuffer(fbo);g.deleteTexture(tex)}g.bindFramebuffer(g.FRAMEBUFFER,null)}this.shadowDirty=true;}
+    setTheme(t){if(themes[t]){this.theme=t;this.shadowDirty=true}}
+    setArena(name){if(name===this.arena)return;this.arena=name;let g=this.gl,old=this.static;this.static=this.buffer(world(name).data,g.STATIC_DRAW);g.deleteBuffer(old.buf);g.deleteVertexArray(old.vao);this.shadowDirty=true;this.cameraMix=0;} setPlayers(players=[]){this.players=players.slice(0,15);if(this.selected>=this.players.length)this.selected=-1} setSelected(i){this.selected=Number.isInteger(i)&&i>=0&&i<this.players.length?i:-1}
+    peopleMesh(t){let m=new Mesh(),palette=['#a85a78','#638ca8','#a78a58','#7c9b83','#9178b0','#c17558','#568c91','#c69ca7','#8794c4','#b89c70','#b16b83','#839b62'];this.players.forEach((p,i)=>{let a=(i/(Math.max(3,this.players.length)))*6.283,x=Math.cos(a)*3.5,z=-5+Math.sin(a)*2.4,y=this.reduced?0:Math.sin(t*2+i)*(i===this.selected?.065:.025);let skin=['#f7cfaa','#d6a27c','#a86f50'][p.avatar%3],hair=['#392c37','#624537','#b28a5f','#26283b'][p.avatar%4];if(i===this.selected){let r=.63+(this.reduced?0:.035*Math.sin(t*3));for(let k=0;k<24;k++){let a=k*Math.PI/12,b=(k+1)*Math.PI/12;m.quad([x+r*Math.cos(a),.042,z+r*Math.sin(a)],[x+(r+.055)*Math.cos(a),.042,z+(r+.055)*Math.sin(a)],[x+(r+.055)*Math.cos(b),.042,z+(r+.055)*Math.sin(b)],[x+r*Math.cos(b),.042,z+r*Math.sin(b)],'#f9c98e',.65,[0,1,0]);}let h=1.55+(this.reduced?0:.07*Math.sin(t*3));m.ball(x,h,z,.10,.16,.10,'#ffe0bd',4,6,.8);}m.box(x,y+.82,z,.59,.63,.48,skin);m.box(x,y+1.12,z,.64,.22,.52,hair);m.box(x-.29,y+.90,z,.10,.42,.49,hair);m.box(x+.29,y+.90,z,.10,.42,.49,hair);m.box(x,y+.32,z,.49,.42,.36,palette[p.avatar%12]);for(let j of [-1,1]){m.box(x+j*.33,y+.37,z,.13,.35,.17,skin);m.box(x+j*.14,y+.09,z,.20,.18,.27,'#3f3645');m.box(x+j*.12,y+.86,z+.247,.065,.065,.025,'#352d3a')}m.box(x,y+.70,z+.25,.08,.03,.024,'#ad6469');m.box(x,y+.39,z+.19,.075,.27,.025,'#f7e4cc');m.box(x,y+.23,z+.19,.46,.055,.03,'#483845');m.box(x-.19,y+1.15,z+.22,.24,.12,.10,hair);m.box(x+.23,y+.78,z+.25,.08,.035,.02,'#d78b81');m.box(x-.23,y+.78,z+.25,.08,.035,.02,'#d78b81');});let g=this.gl;g.bindBuffer(g.ARRAY_BUFFER,this.people.buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array(m.data),g.DYNAMIC_DRAW);this.people.count=m.data.length/10;}
+    setReduced(v){this.reduced=v} setView(v){this.targetMix=v==='home'?0:1}
+    newPetal(initial=false){return {x:range(-8,9),y:initial?range(.2,9):range(6,10),z:range(-42,14),speed:range(.25,.8),spin:range(0,6.28),size:range(.035,.105),color:pick(['#ffd2dc','#f5afc5','#ffe0e4','#ed9ab6'])}}
+    petals(dt,t){let m=new Mesh();for(let i=0;i<presets[this.quality].particles;i++){let p=this.particles[i];if(!this.reduced){p.y-=dt*p.speed;p.x+=dt*(.20+Math.sin(t*.7+p.spin)*.23);p.z+=dt*.13;p.spin+=dt*.85;if(p.y<.04||p.x>11){p=this.particles[i]=this.newPetal()}}let a=p.spin,b=Math.sin(a*.7),r=p.size,u=[Math.cos(a)*r,Math.sin(a)*r*.55,Math.sin(a)*r],v=[-Math.sin(a)*r*.45,Math.cos(b)*r,Math.cos(a)*r*.45],c=[p.x,p.y,p.z];m.quad(V.sub(c,u),V.add(c,v),V.add(c,u),V.sub(c,v),this.theme==='night'&&i%4===0?'#ffdc87':p.color,this.theme==='night'&&i%4===0?1:.35,[0,.7,.7]);}let g=this.gl;g.bindBuffer(g.ARRAY_BUFFER,this.petal.buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array(m.data),g.DYNAMIC_DRAW);this.petal.count=m.data.length/10}
+    frame(now){this.raf=0;if(document.hidden||this.stopped)return;let g=this.gl,dt=Math.min(.05,(now-this.last)/1000),t=now/1000;this.last=now;let th=themes[this.theme],sun=V.norm(th.sun),center=[0,0,-9],lightEye=V.add(center,V.mul(sun,45)),lightVP=multiply(ortho(-25,25,-25,25,.1,95),look(lightEye,center));if(this.shadow&&this.shadowDirty){g.bindFramebuffer(g.FRAMEBUFFER,this.shadow.fbo);g.viewport(0,0,this.shadow.s,this.shadow.s);g.enable(g.DEPTH_TEST);g.clear(g.DEPTH_BUFFER_BIT);g.useProgram(this.depth);this.matrix(this.depth,'vp',lightVP);g.bindVertexArray(this.static.vao);g.drawArrays(g.TRIANGLES,0,this.static.count);g.bindFramebuffer(g.FRAMEBUFFER,null);this.shadowDirty=false;}
+      this.cameraMix=this.reduced?this.targetMix:this.cameraMix+(this.targetMix-this.cameraMix)*Math.min(1,dt*1.8);for(let i=0;i<2;i++)this.smooth[i]+=(this.pointer[i]-this.smooth[i])*Math.min(1,dt*2);let motion=this.reduced?0:1,wide=this.canvas.width/this.canvas.height>1.2;let open=['temple','courtyard','riverside','festival'].includes(this.arena);let eye=[(wide?(open?-2.0:.3):0)+this.smooth[0]*.55*motion, (open?3.65:2.6)+Math.sin(t*.32)*.13*motion+this.cameraMix*.36,open?15.5-this.cameraMix*2.1:11.8-this.cameraMix*2.4];let at=[(wide?(open?1.8:1.3):0)+this.smooth[0]*1.4*motion,(open?2.6:3.5)-this.smooth[1]*.75*motion,open?-9:-17];let targetX=this.selected>=0?Math.cos(this.selected/Math.max(3,this.players.length)*6.283)*.55:0;this.focusX=this.reduced?0:this.focusX+(targetX-this.focusX)*Math.min(1,dt*2);at[0]+=this.focusX*1.35;let vp=multiply(perspective(radians(wide?53:65),this.canvas.width/this.canvas.height,.1,240),look(eye,at));g.viewport(0,0,this.canvas.width,this.canvas.height);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.disable(g.DEPTH_TEST);g.useProgram(this.sky);this.vec(this.sky,'horizon',rgb(th.horizon));this.vec(this.sky,'zenith',rgb(th.zenith));this.float(this.sky,'time',this.reduced?0:t);g.bindVertexArray(this.empty);g.drawArrays(g.TRIANGLES,0,3);g.enable(g.DEPTH_TEST);g.useProgram(this.main);this.matrix(this.main,'vp',vp);this.matrix(this.main,'lightVP',lightVP);this.vec(this.main,'eye',eye);this.vec(this.main,'sun',sun);this.vec(this.main,'fogColor',rgb(th.horizon));this.vec(this.main,'lightColor',rgb(th.light));this.float(this.main,'time',this.reduced?0:t);this.float(this.main,'shadows',this.shadow?1:0);this.float(this.main,'shadowStep',this.shadow?1/this.shadow.s:0);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,this.shadow?this.shadow.tex:this.dummy);g.uniform1i(this.u(this.main,'shadowMap'),0);g.bindVertexArray(this.static.vao);g.drawArrays(g.TRIANGLES,0,this.static.count);if(this.players.length){this.peopleMesh(t);g.bindVertexArray(this.people.vao);g.drawArrays(g.TRIANGLES,0,this.people.count);}this.petals(dt,t);g.bindVertexArray(this.petal.vao);g.drawArrays(g.TRIANGLES,0,this.petal.count);this.raf=requestAnimationFrame(this.frame);}
+    stop(){this.stopped=true;if(this.raf)cancelAnimationFrame(this.raf);this.raf=0}
+    destroy(){this.stop();let g=this.gl;window.removeEventListener('pointermove',this.onPointer);window.removeEventListener('resize',this.onResize);document.removeEventListener('visibilitychange',this.onVisibility);this.canvas.removeEventListener('webglcontextlost',this.lost);for(let b of [this.static,this.petal,this.people]){g.deleteBuffer(b.buf);g.deleteVertexArray(b.vao)}g.deleteVertexArray(this.empty);for(let p of [this.main,this.depth,this.sky])g.deleteProgram(p);g.deleteTexture(this.dummy);if(this.shadow){g.deleteFramebuffer(this.shadow.fbo);g.deleteTexture(this.shadow.tex)}}
+  }
+  root.ChaosScene=Scene;
+})(window);
+</script><script>/* Private room client. Chat is held temporarily in server memory. */
+(function(){'use strict';let token=null,state=null,poll=null,busy=false,react=null,ui,epoch=0,lastRound=null,lastFortune=null;const avatars=['#a85a78','#638ca8','#a78a58','#7c9b83','#9178b0','#c17558','#568c91','#c69ca7','#8794c4','#b89c70','#b16b83','#839b62'];const avatar=(n=0)=>`<span class="chibi" style="--outfit:${avatars[n%12]};--hair:${['#392c37','#624537','#b28a5f','#26283b'][n%4]};--skin:${['#f7cfaa','#d6a27c','#a86f50'][n%3]}" aria-hidden="true"><i></i><b></b><em></em></span>`;const $=id=>document.getElementById(id);const esc=x=>ui.esc(x);const button=(id,text,sub='',primary=false,disabled=false)=>ui.btn(id,text,sub,primary,disabled);const bind=(id,fn)=>ui.bind(id,fn);const opts=(map,s)=>Object.entries(map).map(([k,v])=>`<option value="${esc(k)}" ${String(s)===k?'selected':''}>${esc(v)}</option>`).join('');const modes={founder:"Founder's Choice",love:'Love & Chaos',friends:'Friendship Destroyer',filter:'No Filter',deep:'Mind Games',classic:'Truth or Dare',chaos:'Total Chaos'},arenas={auto:'Auto · game mode',riverside:'Sunset Riverside',twilight:'Twilight Vending Street',festival:'Midnight Festival',courtyard:'Blossom Courtyard',street:'Sakura Street',village:'Mountain Village',temple:'Temple Sunset'};function form(create,code=''){stop();if(location.protocol==='file:'){ui.screen('online',`<section class="panel"><button class="back" id="onlineBack">← HOME</button><p class="eyebrow">PRIVATE ONLINE PLAY</p><h2>ENTER THE CLUB</h2><p>Online rooms need the included Node server. Run npm run dev, then open http://localhost:5173. This standalone file supports local Quick Play.</p>${button('localInstead','QUICK PLAY','ONE DEVICE',true)}</section>`);bind('onlineBack',ui.home);bind('localInstead',()=>ui.setup(false));return}let selected=0;ui.screen('online',`<section class="panel"><button class="back" id="onlineBack">← MAIN MENU</button><p class="eyebrow">01 / YOUR CLUB IDENTITY</p><h2>${create?'CREATE PRIVATE ROOM':'JOIN PRIVATE ROOM'}</h2><p>Invite friends you know. Use a nickname, not personal information. Hindi/Hinglish starter decks may run out before the requested round count.</p><form id="onlineForm"><div class="fields"><label class="field full">YOUR NICKNAME<input name="name" maxlength="22" required placeholder="e.g. Mochi"></label>${create?`<label class="field full">ROOM NAME<input name="room" maxlength="40" value="Sakura Club"></label><label class="field">MODE<select name="mode">${opts(modes,'chaos')}</select></label><label class="field">MAX PLAYERS<input name="max" type="number" min="2" max="15" value="8" required></label><label class="field">ROUNDS<input name="rounds" type="number" min="1" max="50" value="12" required></label><label class="field">INTENSITY (Founder uses all levels)<select name="intensity">${opts({1:'Chill',2:'Bold',3:'Savage',4:'No Filter',5:'Unhinged'},3)}</select></label><label class="field">TIMER<select name="timer">${opts({0:'Off',15:'15s',30:'30s',60:'60s'},0)}</select></label><label class="field">TURN ORDER<select name="turn">${opts({random:'Sakura shuffle',order:'In order'},'random')}</select></label><label class="field full">QUESTION STYLE<select name="ai">${opts({auto:"Auto · Ollama / offline",on:"Ollama · local model",remix:"Offline remix",off:"Reviewed question bank"},"auto")}</select></label><label class="field full">QUESTION LANGUAGE<select name="language">${opts({en:"English",hi:"Hindi",hinglish:"Hinglish"},"en")}</select></label><label class="field full">ARENA<select name="arena">${opts(arenas,'auto')}</select></label>`:`<label class="field full">6-CHARACTER ROOM CODE<input name="code" maxlength="6" minlength="6" value="${esc(code)}" required placeholder="ABC123" autocapitalize="characters"></label>`}</div><label class="field">CHOOSE YOUR CHIBI</label><div class="avatar-grid">${avatars.map((_,i)=>`<button type="button" data-av="${i}" aria-label="Avatar ${i+1}" aria-pressed="${i===0}">${avatar(i)}</button>`).join('')}</div><p class="error" id="netError" role="alert"></p><button class="game-button primary" type="submit">${create?'CREATE & ENTER LOBBY':'ENTER LOBBY'} <span class="arrow">›</span></button></form></section>`);bind('onlineBack',ui.home);document.querySelectorAll('[data-av]').forEach(el=>el.onclick=()=>{selected=+el.dataset.av;document.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',String(x===el)))});$('onlineForm').onsubmit=async e=>{e.preventDefault();let b=Object.fromEntries(new FormData(e.target));b.avatar=selected;b.op=create?'create':'join';let submit=e.target.querySelector('[type=submit]');submit.disabled=true;submit.textContent="PREPARING ROOM…";try{let r=await api(b);token=r.token;try{sessionStorage.setItem('chaos-session',token)}catch{}state=r.state;render();startPoll()}catch(err){if($('netError'))$('netError').textContent=err.message;submit.disabled=false;submit.textContent="TRY AGAIN"}}}
+async function api(b){let r;try{r=await fetch('/api/room',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(b),signal:AbortSignal.timeout(18000)})}catch{throw Error('Cannot reach the room server. Check your connection.')}let data;try{data=await r.json()}catch{throw Error('Online rooms require the included Node server.')}if(!r.ok||data.error)throw Error(data.error||'Room request failed.');return data}
+function stop(){voiceStop();lastRound=null;lastFortune=null;epoch++;clearInterval(poll);poll=null;token=null;state=null;busy=false;try{sessionStorage.removeItem('chaos-session')}catch{}}
+function startPoll(){clearInterval(poll);poll=setInterval(async()=>{if(busy||!token)return;busy=true;let e=epoch;try{let r=await api({op:'state'});if(e!==epoch)return;let changed=JSON.stringify(r.state)!==JSON.stringify(state);state=r.state;if(changed)render();if($('connection'))$('connection').textContent='CONNECTED'}catch(err){if(e!==epoch)return;if(err.message.includes('Session expired')){stop();ui.home();ui.toast(err.message)}else if($('connection'))$('connection').textContent='RECONNECTING…'}finally{if(e===epoch)busy=false}},1100)}
+async function action(op,extra={}){if(!token)return;if(busy){ui.toast('Syncing room. Please try again.');return;}let e=epoch;busy=true;try{let r=await api({op,round:state.game?.round,...extra});if(e!==epoch)return;if(r.left){stop();ui.home();return}state=r.state;render()}catch(err){ui.toast(err.message)}finally{if(e===epoch)busy=false}}
+function leave(){if(!token)return ui.home();if(confirm('Leave this private room?'))action('leave')}
+function render(){let s=state;if(!s)return;let me=s.players.find(x=>x.id===s.me),host=s.me===s.host,g=s.game,selected=g&&g.selected===s.me,who=s.players.find(x=>x.id===g?.selected);let roster=`<div class="avatar-roster">${s.players.map(p=>`<div class="person ${p.id===g?.selected?'chosen':''}">${avatar(p.avatar)}<strong>${esc(p.name)}${p.id===s.me?' (you)':''}</strong><small>${p.id===s.host?'HOST · ':''}${p.online?(p.ready?'READY':'NOT READY'):'OFFLINE'}</small>${host&&p.id!==s.me&&true?`<button class="minor-link" data-kick="${esc(p.id)}">Remove</button>`:''}</div>`).join('')}</div>`;let content='';if(s.phase==='lobby'){content=`<p class="eyebrow">02 / BLOSSOM LOBBY</p><h2>${esc(s.name)}</h2><div class="room-code"><div><small>PRIVATE ROOM CODE</small><strong>${esc(s.code)}</strong></div><button class="small-button" id="invite">COPY INVITE</button></div><p>${s.players.length}/${s.config.max} players · ${esc(modes[s.config.mode])} · ${s.config.rounds} rounds</p>${roster}<div class="panel-actions">${button('ready',me.ready?'NOT READY':'I AM READY','',!me.ready)}${host?button('startOnline','ENTER GAME','ALL PLAYERS MUST BE READY',true,s.players.length<2||s.players.some(x=>!x.ready||!x.online)) :''}</div><p class="hint">${host?'Share the invite privately with friends.':'Waiting for the host to begin.'}</p>`}else if(s.phase==='ended'){content=`<p class="eyebrow">CHAOS WRAPPED</p><h2>UNTIL NEXT BLOOM.</h2><div class="stats">${Object.entries(g.stats).map(([k,v])=>`<div class="stat"><strong>${v}</strong><span>${esc(k.toUpperCase())}</span></div>`).join('')}</div>${host?button('restart','RETURN TO LOBBY','',true):'<p>Waiting for host.</p>'}`;}else{let card=ui.cardMarkup(g.card);let prompt=s.phase==='choice'?`<div class="fortune"><div class="category">SAKURA ROULETTE</div><p>${esc(who?.name||'Player')}, truth or dare?</p></div>${selected?`<div class="panel-actions">${button('truth','TRUTH','',true,!g.available.includes('truth'))}${button('dare','DARE','',false,!g.available.includes('dare'))}${button('pass','PASS')}</div>`:''}`:`<div class="fortune"><div class="category">${esc(g.prompt?.category?.toUpperCase()||'SAKURA PASS')}${g.prompt?.source==='ai-assisted'?' / AI-ASSISTED':g.prompt?.source==='local-remix'?' / REMIX':''}</div><p>${esc(g.prompt?.text||'This turn was passed.')}</p></div>`;if(s.phase==='question'){if(g.prompt?.type==='vote'){prompt+=g.voted?`<p>Vote submitted · ${g.votesReceived}/${g.voteTotal}</p>`:`<div class="roster">${s.players.map(p=>`<button class="small-button" data-vote="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>${button('abstain','ABSTAIN')}`;if(selected)prompt+=button('pass','SKIP VOTE')}else if(selected)prompt+=`<div class="panel-actions">${button('complete',g.prompt?.type==='dare'?'COMPLETE':'ANSWERED','',true)}${button('pass','PASS')}</div>`}if(s.phase==='question'&&selected)prompt+=button('shuffleQuestion',g.shuffled?'SHUFFLE USED':'SHUFFLE · 1 LEFT','',false,!g.canShuffle);if(s.phase==='resolved')prompt+=`${g.result?`<p>${esc(g.result)}</p>`:''}${host?button('next','NEXT ROUND','',true):'<p>Waiting for the host to advance.</p>'}`;content=`<p class="eyebrow">${esc(modes[s.config.mode])} / ROUND ${g.round} OF ${g.rounds}</p><div class="progress"><i style="width:${100*g.round/g.rounds}%"></i></div><h2>${esc(who?.name||'Player')}'S TURN</h2><small id="netClock"></small>${roster}${card}${prompt}<div class="reacts">${['✿','♡','!','✦'].map((x,i)=>`<button class="small-button" data-react="${i}" aria-label="React ${i+1}">${x}</button>`).join('')}${host?'<button class="minor-link" id="endOnline">END SESSION</button>':''}</div><p class="hint">Answer aloud with your friends. Pass freely. No answers are recorded.</p>`}const draft=$('chatText')?.value||'';const chatOpen=$('roomChat')?.open??false;ui.screen('online',`<section class="panel online-panel"><div class="online-top"><button class="back" id="leaveOnline">← LEAVE ROOM</button><span class="hint" id="connection">CONNECTED</span></div>${content}<section class="voice-panel"><strong>ROOM VOICE</strong><p class="hint" id="voiceStatus"></p><div class="panel-actions"><button class="small-button" id="voiceJoin">JOIN VOICE</button><button class="small-button" id="voiceMute">UNMUTE MIC</button><button class="small-button" id="voiceDeafen">DEAFEN</button></div><div id="voicePeers"></div></section><details id="roomChat" ${chatOpen?'open':''}><summary>ROOM CHAT</summary><p class="hint">Room members can read messages. Do not share personal details.</p><div class="chat-log">${(s.chat||[]).map(m=>`<p><strong>${esc(m.name)}</strong> ${esc(m.text)}</p>`).join('')}</div><form id="chatForm"><input id="chatText" maxlength="300" aria-label="Chat message" value="${esc(draft)}" required><button class="small-button" type="submit">SEND</button></form><div>${s.players.filter(p=>p.id!==s.me).map(p=>`<button class="small-button" data-mute="${esc(p.id)}">${s.muted?.includes(p.id)?'Unmute':'Mute'} ${esc(p.name)}</button>`).join('')}</div></details></section>`);voiceRender();$('chatForm').onsubmit=e=>{e.preventDefault();if(busy)return;const text=$('chatText').value;$('chatText').value='';action('chat',{text})};document.querySelectorAll('[data-mute]').forEach(x=>x.onclick=()=>action('mute',{target:x.dataset.mute}));bind('shuffleQuestion',()=>action('shuffle',{promptId:g.prompt.id}));ui.arena(s.phase==='lobby'?'courtyard':s.config.arena==='auto'?({classic:'village',love:'riverside',filter:'riverside',friends:'twilight',deep:'festival',chaos:'temple',truth:'village',dare:'village'})[s.config.mode==='chaos'?(g?.prompt?.category||'chaos'):s.config.mode]:s.config.arena);ui.players(s.players);ui.selected(g&&s.phase!=='ended'?s.players.findIndex(p=>p.id===g.selected):-1);let key=g&&s.phase!=='ended'?s.code+':'+g.round:null;if(key&&key!==lastRound)ui.roulette();lastRound=key;let fortuneKey=key&&g.prompt?key+':'+g.prompt.id:null;if(fortuneKey&&fortuneKey===lastFortune){document.querySelector('.fortune')?.classList.add('no-reveal')}lastFortune=fortuneKey;bind('leaveOnline',leave);bind('ready',()=>action('ready',{ready:!me.ready}));bind('startOnline',()=>action('start'));bind('invite',async()=>{let url=new URL(location.href);url.search='';url.searchParams.set('room',s.code);try{await navigator.clipboard.writeText(url.href);ui.toast('Invitation copied. Share privately.')}catch{window.prompt('Copy invitation link:',url.href)}});bind('truth',()=>action('draw',{category:'truth'}));bind('dare',()=>action('draw',{category:'dare'}));bind('pass',()=>action('pass'));bind('complete',()=>action('complete'));bind('next',()=>action('next'));bind('abstain',()=>action('vote',{target:null}));bind('endOnline',()=>{if(confirm('End the session for everyone?'))action('end')});bind('restart',()=>action('restart'));document.querySelectorAll('[data-kick]').forEach(x=>x.onclick=()=>{if(confirm('Remove this player?'))action('kick',{target:x.dataset.kick})});document.querySelectorAll('[data-vote]').forEach(x=>x.onclick=()=>action('vote',{target:x.dataset.vote}));document.querySelectorAll('[data-react]').forEach(x=>x.onclick=()=>action('reaction',{icon:['✿','♡','!','✦'][+x.dataset.react]}));if(s.reaction&&react!==s.reaction.nonce){react=s.reaction.nonce;ui.toast(s.reaction.icon+' '+s.reaction.name+' reacted!')}if(g?.deadline&&s.phase==='question'&&$('netClock'))$('netClock').textContent=Math.max(0,Math.ceil((g.deadline-Date.now())/1000))+'s · no penalty'}
+let voiceStream=null,voiceTimer=null,voiceBusy=false,voiceGeneration=0,deaf=false;const peers=new Map(),localMuted=new Set();
+function voiceStop(){voiceGeneration++;clearInterval(voiceTimer);voiceTimer=null;for(const id of peers.keys())dropPeer(id);voiceStream?.getTracks().forEach(t=>t.stop());voiceStream=null;deaf=false;localMuted.clear();}
+function dropPeer(id){const x=peers.get(id);if(x){x.pc.close();x.audio.remove();peers.delete(id)}}
+function voiceRender(){if(!$('voiceJoin'))return;const active=!!voiceStream; $('voiceJoin').textContent=active?'LEAVE VOICE':'JOIN VOICE';$('voiceMute').disabled=!active;$('voiceDeafen').disabled=!active;$('voiceMute').textContent=voiceStream?.getAudioTracks()[0]?.enabled?'MUTE MIC':'UNMUTE MIC';$('voiceDeafen').textContent=deaf?'UNDEAFEN':'DEAFEN';$('voiceStatus').textContent=active?'Voice joined · microphone '+(voiceStream.getAudioTracks()[0].enabled?'ON':'OFF'):'Optional voice · microphone off by default';$('voiceJoin').onclick=toggleVoice;$('voiceMute').onclick=()=>{const t=voiceStream?.getAudioTracks()[0];if(t)t.enabled=!t.enabled;voiceRender()};$('voiceDeafen').onclick=()=>{deaf=!deaf;updateAudio();voiceRender()};$('voicePeers').innerHTML=(state?.players||[]).filter(p=>p.voice&&p.id!==state.me).map(p=>`<button class="small-button" data-voice-peer="${esc(p.id)}">${localMuted.has(p.id)?'Unmute':'Mute'} ${esc(p.name)} · ${esc(peers.get(p.id)?.pc.connectionState||'connecting')}</button>`).join('');document.querySelectorAll('[data-voice-peer]').forEach(b=>b.onclick=()=>{const id=b.dataset.voicePeer;localMuted.has(id)?localMuted.delete(id):localMuted.add(id);updateAudio();voiceRender()});}
+function updateAudio(){for(const [id,x] of peers)x.audio.muted=deaf||localMuted.has(id)||state?.muted?.includes(id)}
+async function toggleVoice(){if(voiceStream){voiceStop();try{await api({op:'voice',enabled:false})}catch(e){ui.toast(e.message)}voiceRender();return}if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection){ui.toast('Voice requires HTTPS or localhost and a supported browser.');return}if(!confirm('Join voice with room members? Your microphone starts muted. Direct voice connections may expose network addresses to peers.'))return;const generation=++voiceGeneration;let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true});if(generation!==voiceGeneration||!token){stream.getTracks().forEach(t=>t.stop());return}stream.getTracks().forEach(t=>t.enabled=false);voiceStream=stream;await api({op:'voice',enabled:true});if(generation!==voiceGeneration)return;voiceTimer=setInterval(voiceTick,1200);voiceRender();voiceTick()}catch(e){stream?.getTracks().forEach(t=>t.stop());voiceStop();voiceRender();ui.toast('Voice unavailable: '+e.message)}}
+const signal=(target,kind,data)=>api({op:'signal',target,kind,data});
+function peer(id){if(peers.has(id))return peers.get(id);const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});const audio=document.createElement('audio');audio.autoplay=true;audio.hidden=true;document.body.append(audio);const x={pc,audio,pending:[],offered:false};peers.set(id,x);for(const t of voiceStream.getTracks())pc.addTrack(t,voiceStream);pc.ontrack=e=>{audio.srcObject=e.streams[0];updateAudio();audio.play().catch(()=>{})};pc.onicecandidate=e=>{if(e.candidate)signal(id,'ice',e.candidate.toJSON()).catch(()=>{})};pc.onconnectionstatechange=voiceRender;return x}
+async function voiceTick(){if(!voiceStream||voiceBusy||!state)return;voiceBusy=true;const generation=voiceGeneration;try{const r=await api({op:'voicePoll'});if(generation!==voiceGeneration)return;const active=new Set(state.players.filter(p=>p.voice&&p.id!==state.me).map(p=>p.id));for(const id of peers.keys())if(!active.has(id))dropPeer(id);for(const m of r.signals){if(!active.has(m.from))continue;const x=peer(m.from);if(m.kind==='ice'){if(x.pc.remoteDescription)await x.pc.addIceCandidate(m.data);else x.pending.push(m.data)}else{await x.pc.setRemoteDescription(m.data);for(const c of x.pending.splice(0))await x.pc.addIceCandidate(c);if(m.kind==='offer'){await x.pc.setLocalDescription(await x.pc.createAnswer());await signal(m.from,'answer',x.pc.localDescription.toJSON())}}}for(const id of active){if(generation!==voiceGeneration)return;const x=peer(id);if(state.me<id&&!x.offered){x.offered=true;await x.pc.setLocalDescription(await x.pc.createOffer());await signal(id,'offer',x.pc.localDescription.toJSON())}}updateAudio();voiceRender()}catch(e){if(generation===voiceGeneration&&$('voiceStatus'))$('voiceStatus').textContent='Voice connection interrupted · '+e.message}finally{voiceBusy=false}}
+setInterval(()=>{if(state?.phase==='question'&&state.game.deadline&&$('netClock'))$('netClock').textContent=Math.max(0,Math.ceil((state.game.deadline-Date.now())/1000))+'s · no penalty'},500);
+window.ChaosOnline={init(u){ui=u;let code=new URLSearchParams(location.search).get('room');try{token=sessionStorage.getItem('chaos-session')}catch{}if(token)api({op:'state'}).then(r=>{state=r.state;render();startPoll()}).catch(()=>{stop();if(code)form(false,code)});else if(code)form(false,code)},form,leave,active:()=>!!state,avatar};})();
+</script><script>(function(){'use strict';
+const $=id=>document.getElementById(id),app=$('app'),dialog=$('dialog'),body=$('dialogBody');
+const {deck,labels,forLanguage}=window.ChaosQuestions,{Game}=window.ChaosGame;
+const modeLabels={founder:"Founder's Choice",love:'Love & Chaos',friends:'Friendship Destroyer',filter:'No Filter',deep:'Mind Games',classic:'Truth or Dare',chaos:'Total Chaos'};
+const intensityLabels=['Chill','Bold','Savage','No Filter','Unhinged'];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let opts={quality:innerWidth<700?'low':'high',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,sound:false,theme:'day'};try{Object.assign(opts,JSON.parse(localStorage.getItem('chaos-settings')||'{}'))}catch{}if(!['low','medium','high','ultra'].includes(opts.quality))opts.quality='medium';if(!['day','sunset','twilight','night'].includes(opts.theme))opts.theme='day';opts.reduced=Boolean(opts.reduced);opts.sound=false;
+let scene=null,game=null,view='home',formState=null,timerId=null,toastId=null,reactCount=0,ctx=null;
+const save=()=>{try{localStorage.setItem('chaos-settings',JSON.stringify({...opts,sound:false}))}catch{}};
+function fallback(){if(scene){scene.destroy();scene=null}$('world').hidden=true;$('fallback').hidden=false;$('renderer').textContent='LIGHTWEIGHT';}
+try{scene=new ChaosScene($('world'),opts);scene.setTheme(opts.theme)}catch(err){console.warn('3D initialization:',err.message);fallback()};window.addEventListener('chaos-webgl-lost',fallback);document.body.classList.toggle('reduced',opts.reduced);
+function tone(freq=540){if(!opts.sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume().catch(()=>{});let osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(freq*.83,ctx.currentTime+.1);gain.gain.setValueAtTime(.045,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.13);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.15)}catch{}}
+let ambience=null,ambienceTimer=null;
+function stopAmbience(){clearInterval(ambienceTimer);ambienceTimer=null;if(ambience){try{ambience.stop();ambience.disconnect()}catch{}ambience=null;}}
+function startAmbience(){if(!opts.sound||ambience||!ctx||document.hidden)return;try{const len=ctx.sampleRate*3,buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0);let last=0;for(let i=0;i<len;i++){last=(last+.024*(Math.random()*2-1))/.997;last=Math.max(-.8,Math.min(.8,last));data[i]=last*.32;}let src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buf;src.loop=true;filter.type='lowpass';filter.frequency.value=560;gain.gain.value=.10;src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start();ambience=src;const notes=[261.63,293.66,329.63,392,440,523.25];ambienceTimer=setInterval(()=>{if(!opts.sound||document.hidden)return;const now=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[Math.floor(Math.random()*notes.length)];g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(.021,now+.04);g.gain.exponentialRampToValueAtTime(.001,now+1.7);o.connect(g);g.connect(ctx.destination);o.start();o.stop(now+1.75);},4200);}catch{stopAmbience();}}
+document.addEventListener('visibilitychange',()=>document.hidden?stopAmbience():startAmbience());
+function toast(text){$('toast').textContent=text;$('toast').classList.add('visible');clearTimeout(toastId);toastId=setTimeout(()=>$('toast').classList.remove('visible'),2600)}
+function btn(id,title,sub='',primary=false,disabled=false){return `<button type="button" id="${id}" class="game-button${primary?' primary':''}" ${disabled?'disabled':''}><span>${title}${sub?`<small>${sub}</small>`:''}</span><span class="arrow" aria-hidden="true">›</span></button>`}
+function bind(id,fn){$(id)?.addEventListener('click',()=>{tone();fn()})}
+function screen(next,html){view=next;document.body.dataset.screen=next;clearInterval(timerId);timerId=null;app.innerHTML=html;scene?.setView(next==='home'?'home':'play');app.focus({preventScroll:true});}
+function home(){game=null;scene?.setPlayers([]);setArena('street');screen('home',`<section class="hero" aria-labelledby="heroTitle"><p class="eyebrow">SPRING SEASON · PARTY GAME</p><h1 id="heroTitle">CHAOS<span>CLUB</span></h1><p class="tagline">Pretty scenery. Messy answers.</p><p class="description">A little corner of spring for 2–15 friends. Truths, dares, crush confessions and gloriously chaotic conversations.</p><div class="actions">${btn('quick','QUICK PLAY','PASS & PLAY ON ONE DEVICE',true)}${btn('create','CREATE ROOM','PRIVATE ONLINE ROOM')}${btn('join','JOIN ROOM','ENTER WITH INVITE CODE')}</div><button class="minor-link" id="how">HOW TO PLAY ↗</button></section><div class="side-caption" aria-hidden="true"><span>✿</span>春の思い出<br>MEMORIES IN BLOOM</div>`);bind('quick',()=>setup(false));bind('create',()=>ChaosOnline.form(true));bind('join',()=>ChaosOnline.form(false));bind('how',how)}
+function modal(title,content,after){body.innerHTML=`<button type="button" class="close" id="closeDialog" aria-label="Close">×</button><p class="eyebrow">CHAOS CLUB / MENU</p><h2>${title}</h2>${content}`;bind('closeDialog',()=>dialog.close());if(!dialog.open)dialog.showModal();after?.()}
+function how(){modal('HOW TO PLAY','<p>Gather 2–15 friends. Quick Play shares one device; Create Room and Join Room connect friends through the included server. Add nicknames, choose avatars and enter the game.</p><p>Read the fortune slip, answer out loud or complete a harmless dare. You can pass whenever you want. For Friendship Destroyer, vote privately by passing the device in local mode, or from each device in an online room.</p><p>Nothing you say is recorded. Playful teasing only; no pressure or personal disclosures required.</p>')}
+function options(map,selected){return Object.entries(map).map(([key,label])=>`<option value="${key}" ${String(key)===String(selected)?'selected':''}>${label}</option>`).join('')}
+function setup(isRoom){formState={isRoom,roomName:'Sakura session',count:3,names:['','',''],mode:'founder',intensity:5,rounds:12,timer:0,turn:'random',ai:'auto',language:'en'};renderSetup()}
+function syncForm(){if(!formState||!$('setupForm'))return;let f=formState;f.names=Array.from(document.querySelectorAll('[data-player]')).map(n=>n.value);for(let key of ['mode','intensity','rounds','timer','turn','roomName','ai','language'])if($(key))f[key]=['intensity','rounds','timer'].includes(key)?Number($(key).value):$(key).value;}
+function renderSetup(){let f=formState;screen('setup',`<section class="panel"><button class="back" id="back">← MAIN MENU</button><p class="eyebrow">01 / THE GATHERING</p><h2>${f.isRoom?'CREATE LOCAL ROOM':'QUICK PLAY'}</h2><p>One device, many friends. Set up your group, then enter the courtyard.</p><form id="setupForm"><div class="fields">${f.isRoom?`<label class="field full">SESSION NAME<input id="roomName" maxlength="40" value="${esc(f.roomName)}"></label>`:''}<div class="field full">NUMBER OF PLAYERS<div class="count-row"><button type="button" id="minus" aria-label="Remove player" ${f.count<=2?'disabled':''}>−</button><span>${f.count} / 15</span><button type="button" id="plus" aria-label="Add player" ${f.count>=15?'disabled':''}>+</button></div><div class="players">${Array.from({length:f.count},(_,i)=>`<input data-player="${i}" aria-label="Player ${i+1} nickname" maxlength="22" placeholder="Player ${i+1}" value="${esc(f.names[i]||'')}">`).join('')}</div></div><label class="field">GAME MODE<select id="mode">${options(modeLabels,f.mode)}</select></label><label class="field">INTENSITY (Founder uses all levels)<select id="intensity">${options(Object.fromEntries(intensityLabels.map((s,i)=>[i+1,s])),f.intensity)}</select></label><label class="field">ROUNDS<input id="rounds" type="number" min="1" max="100" required value="${f.rounds}"></label><label class="field">OPTIONAL TIMER<select id="timer">${options({0:'Off',15:'15 seconds',30:'30 seconds',60:'60 seconds'},f.timer)}</select></label><label class="field full">QUESTION STYLE<select id="ai">${options({auto:"Auto · Ollama / offline",on:"Ollama · local model",remix:"Offline remix",off:"Reviewed question bank"},f.ai)}</select></label><label class="field full">QUESTION LANGUAGE<select id="language">${options({en:"English",hi:"Hindi",hinglish:"Hinglish"},f.language)}</select></label><label class="field full">TURN SELECTION<select id="turn">${options({random:'Sakura shuffle · fair random',order:'In order'},f.turn)}</select></label></div><p class="error" id="error" role="alert"></p><div class="panel-actions"><button class="game-button primary" type="submit">ENTER GAME <span class="arrow">›</span></button></div></form><p class="hint" style="margin-top:13px;margin-bottom:0">✿ All prompts can be skipped. Hindi/Hinglish are starter decks; sessions may end early if cards run out. Leave names blank to use Player 1, Player 2, etc.</p></section>`);bind('back',home);bind('minus',()=>{syncForm();f.count--;f.names.length=f.count;renderSetup()});bind('plus',()=>{syncForm();f.count++;f.names.push('');renderSetup()});$('setupForm').addEventListener('submit',async e=>{e.preventDefault();syncForm();let submit=e.target.querySelector('[type=submit]');submit.disabled=true;submit.textContent='PREPARING QUESTIONS…';try{let extra=[];if(f.ai!=='off'&&location.protocol!=='file:'){try{let r=await fetch('/api/questions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:f.mode,intensity:f.intensity,ai:f.ai,language:f.language}),signal:AbortSignal.timeout(15000)});if(r.ok){let data=await r.json();extra=data.questions;toast(data.source==='ai-assisted'?'AI-assisted deck ready':'Local deck ready');}}catch{toast('Using original deck.')}}if(view!=='setup'||formState!==f)return;game=new Game({...f,players:f.names.map((n,i)=>n.trim()||`Player ${i+1}`),deck:[...new Map([...forLanguage(f.language),...(f.mode==='founder'?ChaosQuestions.founderExtra(f.language):[]),...extra].map(q=>[q.id,q])).values()]});localLobby()}catch(err){if($('error'))$('error').textContent=err.message;submit.disabled=false;submit.textContent='ENTER GAME'}})}
+function localLobby(){scene?.setSelected(-1);setArena('courtyard');screen('lobby',`<section class="panel"><button class="back" id="lobbyBack">← SETUP</button><p class="eyebrow">02 / BLOSSOM COURTYARD</p><h2>EVERYONE'S HERE.</h2><p>Choose a chibi avatar for each friend, then enter the game.</p><div class="avatar-roster">${game.players.map((n,i)=>`<button class="person local-person" data-local="${i}" aria-label="Change avatar for ${esc(n)}">${ChaosOnline.avatar(i%12)}<strong>${esc(n)}</strong><small>CHANGE AVATAR</small></button>`).join('')}</div>${btn('enterLocal','ENTER GAME','SAKURA ROULETTE',true)}</section>`);formState.avatars=game.players.map((_,i)=>i%12);scene?.setPlayers(formState.avatars.map(avatar=>({avatar}))); document.querySelectorAll('[data-local]').forEach(e=>e.onclick=()=>{let i=+e.dataset.local;formState.avatars[i]=(formState.avatars[i]+1)%12;e.querySelector('.chibi').outerHTML=ChaosOnline.avatar(formState.avatars[i]);scene?.setPlayers(formState.avatars.map(avatar=>({avatar})))});bind('lobbyBack',()=>renderSetup());bind('enterLocal',()=>{setArena(modeArena(game.mode));advance()})}
+function cardMarkup(card){return card?`<div class="special-card"><span class="card-symbol" aria-hidden="true">✦</span><div>CHAOS CARD / ${esc(card.name)}<small>${esc(card.detail)}</small></div></div>`:''}
+ function roulette(){if(opts.reduced)return;const roster=app.querySelector('.roster, .avatar-roster');if(!roster)return;const players=[...roster.querySelectorAll('.chip,.person')];const selected=players.findIndex(p=>p.classList.contains('selected')||p.classList.contains('chosen'));if(selected<0)return;const sequence=players.map((_,i)=>players[(selected+1+i)%players.length]);roster.classList.add('roulette-running');sequence.forEach((p,i)=>{p.classList.add('roulette-step');p.style.setProperty('--roulette-delay',`${i*60}ms`)});setTimeout(()=>{roster.classList.remove('roulette-running');sequence.forEach(p=>p.classList.remove('roulette-step'));},players.length*60+420);}
+ function advance(){reactCount=0;if(!game.next()){recap();return}if(game.mode!=='classic')game.draw();if(game.mode==='chaos'&&game.prompt)setArena(modeArena(game.prompt.category));renderRound(true)}
+function renderRound(spin=false){let g=game,p=g.prompt,choice=g.phase==='choice',resolved=g.phase==='resolved';let roster=g.players.map((name,i)=>`<span class="chip${i===g.index?' selected':''}">${ChaosOnline.avatar(formState?.avatars?.[i]??i%12)}${esc(name)}</span>`).join('');let content=choice?`<div class="fortune"><div class="category">SAKURA ROULETTE / YOUR TURN</div><p>Truth or dare, ${esc(g.players[g.index])}?</p></div><div class="panel-actions">${btn('truth','TRUTH','',true,!g.available('truth').length)}${btn('dare','DARE','',false,!g.available('dare').length)}${btn('pass','PASS')}</div>`:`<div class="fortune"><div class="category">✿ ${esc(labels[p?.category]||'Sakura Pass').toUpperCase()} / ${p?intensityLabels[p.intensity-1].toUpperCase():'SKIPPED'}${p?.source==='ai-assisted'?' / AI-ASSISTED':p?.source==='local-remix'?' / REMIX':''}</div><p>${esc(p?.text||'This turn was passed.')}</p></div>${!resolved?`<div class="panel-actions">${p.type==='vote'?btn('vote','START VOTE','',true):btn('complete',p.type==='dare'?'COMPLETE':'ANSWERED','',true)}${btn('pass','PASS')}${btn('shuffleQuestion',g.shuffled?'SHUFFLE USED':'SHUFFLE · 1 LEFT','',false,!g.canShuffle())}</div>`:`<p class="hint">Round complete. Ready for another blossom?</p><div class="panel-actions">${btn('next','NEXT ROUND','',true)}</div>`}`;
+screen('game',`<section class="panel game-panel"><button class="back" id="exit">← END SESSION</button><p class="eyebrow">${esc(modeLabels[g.mode]).toUpperCase()} / ROUND ${String(g.round).padStart(2,'0')} OF ${g.rounds}</p><div class="progress" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="${g.rounds}" aria-valuenow="${g.round}"><i style="width:${100*g.round/g.rounds}%"></i></div><div class="turn-line"><strong>✿ ${esc(g.players[g.index])}'S TURN</strong><small id="clock" aria-live="off">${g.timer&&!choice&&!resolved?g.timer+'s':'LOCAL PLAY'}</small></div><div class="roster">${roster}</div>${cardMarkup(g.card)}${content}<div class="reacts"><span class="hint">REACT</span>${[['✿','Blossom'],['♡','Heart'],['!','Surprise'],['✦','Star']].map(([icon,label],i)=>`<button class="small-button" id="reaction${i}" aria-label="${label} reaction">${icon}</button>`).join('')}<span id="reactionCount" class="reactions-count">${reactCount||''}</span></div><p class="hint" style="margin:12px 0 0">Answer out loud. No confessions are saved.</p></section>`);
+scene?.setSelected(g.index);if(spin)roulette();else if(resolved)app.querySelector('.fortune')?.classList.add('no-reveal');bind('exit',confirmExit);bind('truth',()=>{g.draw('truth');renderRound()});bind('dare',()=>{g.draw('dare');renderRound()});bind('pass',()=>{g.resolve(true);renderRound()});bind('complete',()=>{g.resolve();renderRound()});bind('shuffleQuestion',()=>{if(g.shuffle())renderRound()});bind('next',advance);bind('vote',()=>renderVote(0,false));for(let i=0;i<4;i++)bind('reaction'+i,()=>{$('reactionCount').textContent=++reactCount;toast(['Blossom!','A little love!','Plot twist!','Iconic!'][i])});if(g.timer&&!choice&&!resolved){let end=Date.now()+g.timer*1000;timerId=setInterval(()=>{let n=Math.max(0,Math.ceil((end-Date.now())/1000));if($('clock'))$('clock').textContent=n?n+'s':'TIME UP · NO PENALTY';if(!n){clearInterval(timerId);timerId=null}},200)}}
+function renderVote(index,ready){let g=game;if(index>=g.players.length){let counts=g.tally(),highest=counts?Math.max(...counts):0;let result=counts&&highest?`<div class="fortune"><div class="category">GROUP RESULT / NO INDIVIDUAL VOTES</div><p>${esc(g.players.filter((_,i)=>counts[i]===highest).join(' & '))}</p></div>`:`<div class="fortune"><p>${counts?'Everyone abstained.':'Results hidden for small-group privacy.'}</p></div>`;g.resolve();screen('vote',`<section class="panel"><p class="eyebrow">SECRET VOTE / COMPLETE</p><h2>THE BLOSSOMS HAVE SPOKEN</h2>${result}${btn('voteNext','NEXT ROUND','',true)}</section>`);bind('voteNext',advance);return;}
+screen('vote',`<section class="panel"><p class="eyebrow">SECRET VOTE / ${index+1} OF ${g.players.length}</p><h2>${ready?'CAST YOUR VOTE':'PASS THE DEVICE'}</h2><p>${ready?'Choose one person, or abstain.':`Hand the device to ${esc(g.players[index])}. Other players should look away.`}</p>${ready?`<div class="fortune"><p>${esc(g.prompt.text)}</p></div><div class="roster">${g.players.map((n,i)=>`<button class="small-button" id="v${i}" style="padding:8px">${esc(n)}</button>`).join('')}</div>${btn('abstain','ABSTAIN')}`:btn('readyVote','I AM READY','',true)}<button id="stopVote" class="minor-link">SKIP THIS VOTE</button></section>`);bind('readyVote',()=>renderVote(index,true));for(let i=0;i<g.players.length;i++)bind('v'+i,()=>{g.vote(index,i);renderVote(index+1,false)});bind('abstain',()=>{g.vote(index,null);renderVote(index+1,false)});bind('stopVote',()=>{g.resolve(true);renderRound()});}
+function confirmExit(){modal('END SESSION?','<p>Your local session will end. Only non-sensitive round totals will appear in the recap.</p>'+btn('endConfirm','END & VIEW RECAP','',true),()=>bind('endConfirm',()=>{dialog.close();recap()}))}
+function recap(){let g=game;if(!g){home();return}let resolved=g.stats.answered+g.stats.dares+g.stats.passed+g.stats.votes;screen('recap',`<section class="panel"><p class="eyebrow">CHAOS WRAPPED / SPRING EDITION</p><h2>THAT WAS CHAOTIC.</h2><p>${esc(formState?.roomName||'Sakura session')} · ${g.players.length} friends · ${esc(modeLabels[g.mode])}</p><div class="stats">${[[resolved,'ROUNDS FINISHED'],[g.stats.answered,'TRUTHS / PROMPTS'],[g.stats.dares,'DARES COMPLETED'],[g.stats.passed,'PASSES'],[g.stats.votes,'VOTING ROUNDS'],[g.used.size,'FORTUNE SLIPS']].map(([v,l])=>`<div class="stat"><strong>${v}</strong><span>${l}</span></div>`).join('')}</div>${btn('again','BACK TO SAKURA STREET','',true)}<p class="hint" style="margin-top:14px;margin-bottom:0">No answers, names or individual votes are persisted.</p></section>`);bind('again',home)}
+function applyTheme(){const names={day:['☀','SPRING DAY'],sunset:['◒','GOLDEN SUNSET'],twilight:['☾','TWILIGHT'],night:['☾','MIDNIGHT']};$('timeIcon').textContent=names[opts.theme][0];$('sceneName').textContent=names[opts.theme][1];scene?.setTheme(opts.theme);save()}
+bind('home',()=>ChaosOnline.active()?ChaosOnline.leave():game&&['game','vote'].includes(view)?confirmExit():home());bind('cycle',()=>{let a=['day','sunset','twilight','night'];opts.theme=a[(a.indexOf(opts.theme)+1)%a.length];applyTheme()});bind('sound',()=>{opts.sound=!opts.sound;$('soundState').textContent=opts.sound?'ON':'OFF';$('sound').setAttribute('aria-pressed',String(opts.sound));if(opts.sound){tone(620);startAmbience()}else{stopAmbience();if(ctx)ctx.suspend().catch(()=>{})}toast(opts.sound?'Ambient sound & interface sounds on':'Sound muted')});$('sound').setAttribute('aria-pressed','false');bind('fullscreen',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('Fullscreen unavailable in this browser.')}catch{toast('Fullscreen unavailable in this browser.')}});
+bind('settings',()=>modal('SETTINGS',`<label class="setting">Graphics quality<select id="quality">${options({low:'Low',medium:'Medium',high:'High',ultra:'Ultra'},opts.quality)}</select></label><label class="setting">Reduced motion<input id="reduced" type="checkbox" ${opts.reduced?'checked':''}></label><label class="setting">Time of day<select id="theme">${options({day:'Spring day',sunset:'Sunset',twilight:'Twilight',night:'Midnight'},opts.theme)}</select></label><p class="hint">Quality changes render resolution, shadow map and petal count. Ultra is capped by your device resolution; it does not force 8K.</p>`,()=>{$('quality').onchange=e=>{opts.quality=e.target.value;scene?.setQuality(opts.quality);save()};$('reduced').onchange=e=>{opts.reduced=e.target.checked;document.body.classList.toggle('reduced',opts.reduced);scene?.setReduced(opts.reduced);save()};$('theme').onchange=e=>{opts.theme=e.target.value;applyTheme()}}));
+const arenaNames={street:'SAKURA STREET',courtyard:'BLOSSOM COURTYARD',village:'MOUNTAIN VILLAGE',temple:'TEMPLE SUNSET',riverside:'SUNSET RIVERSIDE',twilight:'TWILIGHT VENDING STREET',festival:'MIDNIGHT FESTIVAL'};function modeArena(mode){return ({classic:'village',truth:'village',dare:'village',love:'riverside',filter:'riverside',friends:'twilight',deep:'festival',chaos:'temple'})[mode]||'temple'};let currentArena='street';function setArena(name){if(!arenaNames[name]||name===currentArena)return;currentArena=name;scene?.setArena?.(name);let w=document.querySelector(".world");w.classList.remove("scene-change");void w.offsetWidth;w.classList.add("scene-change");document.querySelector('.location strong').textContent=arenaNames[name];document.querySelector('.location small').textContent='YOU ARE IN / '+String(Object.keys(arenaNames).indexOf(name)+1).padStart(2,'0');opts.theme=['temple','riverside'].includes(name)?'sunset':name==='twilight'?'twilight':name==='festival'?'night':'day';applyTheme()}
+applyTheme();home();ChaosOnline.init({screen,home,setup,btn,bind,esc,toast,arena:setArena,players:p=>scene?.setPlayers(p),selected:i=>scene?.setSelected(i),roulette,cardMarkup});bind('arenaCycle',()=>{if(ChaosOnline.active()){toast('Arena is set by the room host.');return}let keys=Object.keys(arenaNames);setArena(keys[(keys.indexOf(currentArena)+1)%keys.length])});if(!opts.reduced){let intro=document.createElement('div');intro.className='intro';intro.innerHTML='<span>✿</span><p>WELCOME TO CHAOS CLUB</p><button>SKIP INTRO</button>';document.body.append(intro);intro.querySelector('button').onclick=()=>intro.remove();setTimeout(()=>intro.remove(),1400)}
+window.addEventListener('pagehide',e=>{stopAmbience();if(!e.persisted)scene?.destroy()});
+})();
+</script></body></html>
